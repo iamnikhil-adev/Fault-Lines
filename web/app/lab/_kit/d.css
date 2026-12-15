@@ -1,0 +1,246 @@
+/* Option D, Atlas: a living contour atlas. Newsreader italic over Instrument Sans, sage and forest
+   with a powder-pink fault. Motion is slow and liquid; buttons are pills. */
+
+.dx[data-dir="d"] {
+  --radius: 22px;
+  --grain: 0.07;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dx[data-dir="d"][data-theme="light"] {
+  --bg: #e3e8dc;
+  --bg2: #d7decf;
+  --bg3: #c9d1be;
+  --ink: #14261a;
+  --ink2: #33463a;
+  --ink3: #4d6052;
+  --line: #bcc5b1;
+  --acc: #ff8fb1;
+  --acc-line: #b3245a;
+  --on-acc: #14261a;
+  --focus: #b3245a;
+}
+.dx[data-dir="d"][data-theme="dark"] {
+  --bg: #0c1610;
+  --bg2: #132219;
+  --bg3: #1b2d21;
+  --ink: #e7eee3;
+  --ink2: #b4c1af;
+  --ink3: #869483;
+  --line: #22342a;
+  --acc: #ff9dbb;
+  --acc-line: #ff9dbb;
+  --on-acc: #0c1610;
+  --focus: #ff9dbb;
+}
+.dx[data-dir="d"] .dx-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border: 0;
+}
+.dx[data-dir="d"] .dx-bar-in {
+  margin-top: 12px;
+}
+.dx[data-dir="d"] .dx-nav {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 0 8px;
+  margin-left: auto;
+}
+.dx[data-dir="d"] .dx-theme {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+.dx[data-dir="d"] .dx-brand {
+  font-style: italic;
+  font-size: 22px;
+}
+.dx[data-dir="d"] main > :first-child:not(.hx) {
+  padding-top: 140px;
+}
+@media (max-width: 719px) {
+  .dx[data-dir="d"] .dx-nav {
+    border-radius: 0 0 var(--radius) var(--radius);
+    inset: 76px 12px auto 12px;
+    background: var(--bg);
+  }
+}
+
+.hero-d {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(120% 80% at 70% 20%, var(--bg2), var(--bg));
+}
+.hero-d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 40%, var(--bg));
+  pointer-events: none;
+}
+.hero-d .hx-in {
+  padding-block: 140px clamp(40px, 6vw, 72px);
+  display: grid;
+  gap: 28px;
+}
+.hero-d .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--ink2);
+}
+.pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--acc-line);
+  box-shadow: 0 0 0 0 var(--acc);
+  animation: d-pulse 2.4s var(--ease) infinite;
+}
+@keyframes d-pulse {
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+.hero-d h1 {
+  font-size: clamp(52px, 10vw, 168px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+.hero-d h1 em {
+  font-style: italic;
+  color: var(--acc-line);
+}
+.hd-foot {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 860px) {
+  .hd-foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+.hero-d .rd {
+  padding: 20px 26px;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--bg) 80%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* the statement */
+.pin-d {
+  height: 260vh;
+}
+.statement {
+  font-family: var(--f-display);
+  font-size: clamp(30px, 4.6vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+.statement .w {
+  color: var(--ink);
+  opacity: 0.16;
+  transition: opacity 400ms var(--ease), color 400ms;
+}
+.statement .w.lit {
+  opacity: 1;
+}
+.statement .w:nth-child(n + 21):nth-child(-n + 25).lit {
+  color: var(--acc-line);
+  font-style: italic;
+}
+
+.dx[data-dir="d"] .marquee {
+  border: 0;
+}
+.dx[data-dir="d"] .mq-row li {
+  font-style: italic;
+}
+.dx[data-dir="d"] .fact {
+  border-top: 1px solid var(--line);
+}
+.dx[data-dir="d"] .f-n,
+.dx[data-dir="d"] .g-res,
+.dx[data-dir="d"] .s-n,
+.dx[data-dir="d"] .page-head h1 em,
+.dx[data-dir="d"] .nc-k {
+  font-style: italic;
+}
+.dx[data-dir="d"] .page-head h1 em {
+  color: var(--acc-line);
+}
+.dx[data-dir="d"] .next-card,
+.dx[data-dir="d"] .msg .m-text {
+  border-radius: var(--radius);
+}
+.dx[data-dir="d"] .ask,
+.dx[data-dir="d"] .ask button {
+  border-radius: 999px;
+}
+.dx[data-dir="d"] .dx-cursor::before {
+  width: 22px;
+  height: 22px;
+  left: -11px;
+  top: -11px;
+  background: var(--acc);
+  mix-blend-mode: multiply;
+}
+.dx[data-dir="d"][data-theme="dark"] .dx-cursor::before {
+  mix-blend-mode: screen;
+}
+.dx[data-dir="d"] .dx-cursor[data-on="hover"]::before {
+  transform: scale(3);
+  background: var(--acc);
+}
+/* splash: a pink disc opens the page */
+.dx[data-dir="d"] .dx-splash {
+  background: var(--bg);
+  transition: clip-path 1000ms var(--ease);
+  clip-path: circle(150% at 50% 50%);
+}
+.dx[data-dir="d"] .dx-splash .sp-a,
+.dx[data-dir="d"] .dx-splash .sp-b {
+  display: none;
+}
+.dx[data-dir="d"] .dx-splash .sp-in {
+  color: var(--ink);
+}
+.dx[data-dir="d"] .dx-splash .dx-mark .m-l {
+  fill: var(--ink);
+}
+.dx[data-dir="d"] .dx-splash .sp-word {
+  font-style: italic;
+  font-size: clamp(40px, 8vw, 96px);
+  filter: blur(12px);
+  opacity: 0;
+  transition: filter 900ms var(--ease), opacity 900ms var(--ease);
+}
+.dx[data-dir="d"] .dx-splash.go .sp-word {
+  filter: none;
+  opacity: 1;
+}
+.dx[data-dir="d"] .dx-splash .sp-n {
+  display: none;
+}
+.dx[data-dir="d"] .dx-splash.out {
+  clip-path: circle(0% at 50% 50%);
+}
+.dx[data-dir="d"] .dx-splash.out .sp-in {
+  transform: scale(0.94);
+}

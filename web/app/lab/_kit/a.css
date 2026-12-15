@@ -1,0 +1,270 @@
+/* Option A, Plate: a printed survey plate. Instrument Serif over Geist, hairlines, paper grain,
+   one lilac highlighter. Motion is slow and drawn, like ink settling. */
+
+.dx[data-dir="a"] {
+  --radius: 2px;
+  --grain: 0.09;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+.dx[data-dir="a"][data-theme="light"] {
+  --bg: #f1f0ea;
+  --bg2: #e8e7df;
+  --bg3: #dcdbd1;
+  --ink: #121411;
+  --ink2: #3e413b;
+  --ink3: #61645c;
+  --line: #cfcec4;
+  --acc: #b9a6ff;
+  --acc-line: #6a4fe0;
+  --on-acc: #121411;
+  --focus: #5b3fd6;
+}
+.dx[data-dir="a"][data-theme="dark"] {
+  --bg: #121311;
+  --bg2: #1a1b18;
+  --bg3: #24251f;
+  --ink: #ecebe4;
+  --ink2: #bebdb3;
+  --ink3: #8f8e85;
+  --line: #2f302a;
+  --acc: #c4b4ff;
+  --acc-line: #c4b4ff;
+  --on-acc: #121311;
+  --focus: #c4b4ff;
+}
+
+/* hero */
+.hero-a {
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero-a .hero-art {
+  position: absolute;
+  inset: 0 0 0 26%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+.contours {
+  width: 100%;
+  height: 100%;
+  --slip: 22;
+}
+.contours .ct {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.22;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.contours .ct-i {
+  stroke-opacity: 0.5;
+  stroke-width: 1.4;
+}
+.contours .slp {
+  transform: translateY(calc(var(--slip) * 1px));
+  transition: transform 900ms var(--ease);
+}
+.contours .ct-label {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  fill: var(--ink3);
+}
+.contours .fault {
+  stroke: var(--acc-line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: a-draw 1800ms 400ms var(--ease) forwards;
+}
+@keyframes a-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero-a .contours .slp {
+  animation: a-slip 1400ms 700ms var(--ease) both;
+}
+@keyframes a-slip {
+  from {
+    transform: translateY(0);
+  }
+}
+.hero-a .hx-in {
+  padding-block: 56px clamp(40px, 6vw, 72px);
+  display: grid;
+  gap: 28px;
+}
+.hero-a h1 {
+  font-size: clamp(56px, 10.4vw, 168px);
+  max-width: 11ch;
+}
+.hero-a h1 em {
+  font-style: italic;
+  position: relative;
+  white-space: nowrap;
+}
+.hero-a h1 em::before {
+  content: "";
+  position: absolute;
+  inset: 0.18em -0.08em 0.06em -0.06em;
+  background: var(--acc);
+  z-index: -1;
+  transform-origin: left;
+  animation: a-mark 900ms 1100ms var(--ease) both;
+}
+@keyframes a-mark {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hero-foot {
+  display: grid;
+  gap: 28px;
+  border-top: 1px solid var(--ink);
+  padding-top: 22px;
+}
+@media (min-width: 860px) {
+  .hero-foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* pinned plate */
+.pin-a .pin-grid {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .pin-a .pin-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+  }
+}
+.stages {
+  display: grid;
+}
+.stages li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms var(--ease), transform 800ms var(--ease);
+}
+.stages li.on {
+  opacity: 1;
+  transform: none;
+}
+.st-n {
+  display: block;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--acc-line);
+  margin-bottom: 12px;
+}
+.stages h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  margin-bottom: 16px;
+}
+.stages p {
+  color: var(--ink2);
+  max-width: 40ch;
+}
+.plate {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--ink);
+  background: var(--bg2);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  max-height: 64svh;
+}
+.plate .contours {
+  --slip: calc(var(--p) * 170);
+}
+.plate .contours .slp {
+  transition: none;
+}
+.plate figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--ink);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.plate figcaption span:first-child {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+}
+.gauge {
+  margin-left: auto;
+  width: 90px;
+  height: 4px;
+  background: var(--bg3);
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: var(--acc-line);
+}
+@media (max-width: 899px) {
+  .plate {
+    max-height: 40svh;
+  }
+  .stages h2 {
+    font-size: 32px;
+  }
+}
+
+/* finishing */
+.dx[data-dir="a"] .marquee .mq-row li {
+  font-style: italic;
+}
+.dx[data-dir="a"] .f-n,
+.dx[data-dir="a"] .g-res,
+.dx[data-dir="a"] .page-head h1 em {
+  font-style: italic;
+}
+.dx[data-dir="a"] .chart {
+  background: none;
+  border: 1px solid var(--line);
+}
+.dx[data-dir="a"] .dx-cursor::before {
+  background: transparent;
+  border: 1px solid var(--ink);
+  width: 28px;
+  height: 28px;
+  left: -14px;
+  top: -14px;
+}
+.dx[data-dir="a"] .dx-cursor[data-on="hover"]::before {
+  transform: scale(2.2);
+  background: color-mix(in oklab, var(--acc) 40%, transparent);
+  border-color: transparent;
+}
+.dx[data-dir="a"] .dx-splash .sp-a,
+.dx[data-dir="a"] .dx-splash .sp-b {
+  background: var(--bg);
+}
+.dx[data-dir="a"] .dx-splash .sp-in {
+  color: var(--ink);
+}
+.dx[data-dir="a"] .dx-splash .dx-mark .m-l {
+  fill: var(--ink);
+}
+.dx[data-dir="a"] .dx-splash .sp-word {
+  font-style: italic;
+}
+.hero-a .rd {
+  background: var(--bg);
+  padding: 14px 0 0 22px;
+  margin: -14px 0 0 -22px;
+}

@@ -1,0 +1,336 @@
+/* Option C, Core: a real 3D core sample on cold stone with an ember seam. Fraunces over Hanken
+   Grotesk, rounded surfaces, soft depth. Motion is weighty and physical. */
+
+.dx[data-dir="c"] {
+  --radius: 16px;
+  --grain: 0.05;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dx[data-dir="c"][data-theme="dark"] {
+  --bg: #0f1113;
+  --bg2: #171a1d;
+  --bg3: #202428;
+  --ink: #eceef0;
+  --ink2: #b8bdc3;
+  --ink3: #8a9097;
+  --line: #2a2f34;
+  --acc: #ff8f57;
+  --acc-line: #ff8f57;
+  --on-acc: #170c05;
+  --focus: #ffb07f;
+}
+.dx[data-dir="c"][data-theme="light"] {
+  --bg: #e5e7e4;
+  --bg2: #dadcd8;
+  --bg3: #cdd0cb;
+  --ink: #15171a;
+  --ink2: #3f4449;
+  --ink3: #5f656b;
+  --line: #c4c8c3;
+  --acc: #ff8f57;
+  --acc-line: #b8481a;
+  --on-acc: #170c05;
+  --focus: #b8481a;
+}
+.dx[data-dir="c"] :is(h1, h2, .page-head h1) {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.dx[data-dir="c"] .dx-bar {
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  border-bottom-color: transparent;
+}
+
+.hero-c {
+  height: 280vh;
+  --p: 0;
+}
+.hc-stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.hc-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hc-stage::after {
+  /* a pool of light behind the sample */
+  content: "";
+  position: absolute;
+  inset: 10% 0 0 30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--acc) 16%, transparent), transparent);
+  opacity: calc(0.4 + var(--p) * 0.6);
+}
+.core-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.hc-poster {
+  position: absolute;
+  inset: 30% 8% 12% 38%;
+  display: flex;
+  gap: 4px;
+  transform: perspective(900px) rotateX(18deg) rotateY(-28deg);
+}
+.hc-poster i {
+  flex: 1;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    #5c4f40 0 22px,
+    #403b34 22px 34px,
+    #6a5844 34px 70px,
+    #b47a3c 70px 76px,
+    #3b3731 76px 120px
+  );
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+}
+.hc-poster .pr {
+  transform: translateY(calc(18px + var(--p) * 80px));
+  box-shadow: inset 3px 0 0 var(--acc), 0 30px 60px -20px rgb(0 0 0 / 0.45);
+}
+.hc-in {
+  height: 100%;
+  display: grid;
+  align-content: space-between;
+  padding-block: 40px 48px;
+  pointer-events: none;
+}
+.hc-in :is(a, button) {
+  pointer-events: auto;
+}
+.hc-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.hero-c h1 {
+  font-size: clamp(48px, 8.4vw, 136px);
+  max-width: 10ch;
+  line-height: 0.92;
+}
+.hero-c h1 em {
+  font-style: italic;
+  color: var(--acc-line);
+}
+.hc-side {
+  display: grid;
+  gap: 24px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .hc-side {
+    grid-template-columns: auto 1fr;
+    gap: 64px;
+  }
+}
+.hero-c .rd {
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+.hc-steps {
+  display: grid;
+  max-width: 440px;
+  justify-self: end;
+}
+.hc-steps li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(6px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease), filter 700ms var(--ease);
+}
+.hc-steps li.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.hc-steps h2 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  margin-bottom: 8px;
+}
+.hc-steps p {
+  color: var(--ink2);
+}
+.hc-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink3);
+  opacity: calc(1 - var(--p) * 5);
+}
+@media (max-width: 899px) {
+  .hc-steps {
+    justify-self: start;
+  }
+  .hc-poster {
+    inset: 34% -10% 34% 20%;
+  }
+}
+.btn-ghost {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  font-size: 15px;
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+/* stacked cards */
+.stack-c {
+  padding-block: clamp(80px, 10vw, 140px) 40px;
+}
+.stack-c > h2 {
+  margin-bottom: 12px;
+}
+.stack-c ol {
+  margin-top: 40px;
+  display: grid;
+  gap: 18vh;
+  padding-bottom: 10vh;
+}
+.stack-c li {
+  position: sticky;
+  top: calc(96px + var(--i) * 16px);
+  display: grid;
+  gap: 8px;
+  padding: clamp(24px, 4vw, 48px);
+  min-height: 260px;
+  align-content: end;
+  border-radius: var(--radius);
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  box-shadow: 0 -20px 50px -30px rgb(0 0 0 / 0.5);
+}
+.stack-c li:nth-child(odd) {
+  background: var(--bg);
+}
+.sc-lift {
+  font-family: var(--f-display);
+  font-size: clamp(72px, 10vw, 150px);
+  line-height: 0.9;
+  font-style: italic;
+  color: var(--acc-line);
+  letter-spacing: -0.03em;
+}
+.sc-pair {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+}
+.sc-hits {
+  color: var(--ink2);
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+
+.dx[data-dir="c"] .marquee {
+  border: 0;
+}
+.dx[data-dir="c"] .fact {
+  border-top: 0;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--bg2);
+}
+@media (min-width: 760px) {
+  .dx[data-dir="c"] .facts {
+    gap: 16px;
+  }
+}
+.dx[data-dir="c"] .f-n {
+  font-style: italic;
+}
+.dx[data-dir="c"] .page-head h1 em {
+  font-style: italic;
+  color: var(--acc-line);
+}
+.dx[data-dir="c"] .dx-cursor::before {
+  width: 14px;
+  height: 14px;
+  left: -7px;
+  top: -7px;
+  box-shadow: 0 0 24px 6px color-mix(in oklab, var(--acc) 50%, transparent);
+}
+.dx[data-dir="c"] .dx-splash .sp-a,
+.dx[data-dir="c"] .dx-splash .sp-b {
+  background: #0f1113;
+}
+.dx[data-dir="c"] .dx-splash .sp-in {
+  color: #eceef0;
+}
+.dx[data-dir="c"] .dx-splash .dx-mark .m-l {
+  fill: #eceef0;
+}
+.dx[data-dir="c"] .dx-splash .sp-line {
+  height: 2px;
+  box-shadow: 0 0 18px 2px var(--acc);
+}
+@media (min-width: 900px) {
+  .hc-stage {
+    left: 28%;
+  }
+}
+/* phones and tablets: no pin; copy, the sample, then the readout and the three steps in flow */
+@media (max-width: 899px) {
+  .hero-c {
+    height: auto;
+  }
+  .hc-stick {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+  .hc-in {
+    display: contents;
+  }
+  .hc-copy,
+  .hc-side {
+    padding-inline: var(--gut);
+  }
+  .hc-copy {
+    order: 1;
+    padding-top: 40px;
+  }
+  .hc-stage {
+    order: 2;
+    position: relative;
+    inset: auto;
+    height: 46svh;
+    min-height: 300px;
+    z-index: 0;
+  }
+  .hc-poster {
+    inset: 14% 10% 16% 10%;
+  }
+  .hc-side {
+    order: 3;
+    padding-bottom: 56px;
+  }
+  .hc-steps {
+    gap: 28px;
+  }
+  .hc-steps li {
+    grid-area: auto;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .hc-scroll {
+    display: none;
+  }
+}

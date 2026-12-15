@@ -1,0 +1,303 @@
+/* Option B, Signal: a seismograph station. Martian Mono display over Inter Tight, a drafting grid,
+   hard corners, one acid-lime channel. Motion is quick and stepped, like an instrument. */
+
+.dx[data-dir="b"] {
+  --radius: 0px;
+  --grain: 0.05;
+  --ease: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+.dx[data-dir="b"][data-theme="dark"] {
+  --bg: #0d0e0c;
+  --bg2: #151613;
+  --bg3: #1e201a;
+  --ink: #e9ebe3;
+  --ink2: #b5b8ae;
+  --ink3: #878b80;
+  --line: #272922;
+  --acc: #d4ff3f;
+  --acc-line: #d4ff3f;
+  --on-acc: #0d0e0c;
+  --focus: #d4ff3f;
+}
+.dx[data-dir="b"][data-theme="light"] {
+  --bg: #e9e9e3;
+  --bg2: #dfdfd7;
+  --bg3: #d1d1c8;
+  --ink: #0e0f0c;
+  --ink2: #34362f;
+  --ink3: #585b51;
+  --line: #c4c4ba;
+  --acc: #c6f034;
+  --acc-line: #4e6a00;
+  --on-acc: #0e0f0c;
+  --focus: #3d5300;
+}
+/* drafting grid behind everything */
+.dx[data-dir="b"] {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+.dx[data-dir="b"] :is(h1, h2, .dx-brand, .rd .n, .f-n, .s-n, .g-res, .nc-k, .dx-foot-big) {
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.dx[data-dir="b"] .dx-bar,
+.dx[data-dir="b"] .dx-nav {
+  background: var(--bg);
+}
+.dx[data-dir="b"] .dx-brand {
+  font-size: 15px;
+}
+.dx[data-dir="b"] h2 {
+  font-size: clamp(28px, 3.6vw, 48px);
+}
+
+.hero-b {
+  padding-block: clamp(32px, 6vw, 72px) clamp(40px, 6vw, 80px);
+}
+.hero-b .hx-in {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+}
+.hb-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+}
+.dx[data-dir="b"] .tag {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink2);
+}
+.hero-b h1 {
+  font-size: clamp(38px, 7.4vw, 116px);
+  line-height: 1;
+  max-width: 14ch;
+}
+.hero-b .hl {
+  background: var(--acc);
+  color: var(--on-acc);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hb-grid {
+  display: grid;
+  gap: 24px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+@media (min-width: 900px) {
+  .hb-grid {
+    grid-template-columns: 340px 1fr;
+  }
+}
+.hb-read {
+  padding: 22px;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .hb-read {
+    border-bottom: 0;
+    border-right: 1px solid var(--ink);
+  }
+}
+.hero-b .rd .n,
+.dx[data-dir="b"] .hb-read .n {
+  font-size: clamp(72px, 9vw, 128px);
+}
+.hb-read .cnt {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.hb-trace {
+  min-height: 220px;
+  position: relative;
+}
+.seismo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* horizontal cascade */
+.pin-b {
+  height: 420vh;
+}
+.pin-b .pin-in {
+  justify-content: center;
+  gap: 32px;
+}
+.cb-head {
+  display: grid;
+  gap: 10px;
+}
+.cb-head p {
+  color: var(--ink2);
+  max-width: 60ch;
+}
+.cb-track {
+  display: flex;
+  gap: 0;
+  padding-left: var(--gut);
+  width: max-content;
+  will-change: transform;
+}
+.cb-card {
+  width: min(78vw, 420px);
+  min-height: 46svh;
+  padding: 24px;
+  border: 1px solid var(--ink);
+  margin-right: -1px;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+  background: var(--bg);
+}
+.cb-i {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink3);
+}
+.cb-lift {
+  font-family: var(--f-display);
+  font-size: clamp(80px, 11vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.cb-lift small {
+  font-size: 0.35em;
+  color: var(--acc-line);
+  margin-left: 4px;
+}
+.cb-card h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+.cb-card h3 span {
+  color: var(--acc-line);
+}
+.cb-hits {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.cb-end {
+  background: var(--acc);
+  color: var(--on-acc);
+  align-content: end;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.cb-bar {
+  margin-inline: var(--gut);
+  height: 2px;
+  background: var(--line);
+}
+.cb-bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc-line);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+
+.dx[data-dir="b"] .marquee {
+  background: var(--bg);
+}
+.dx[data-dir="b"] .mq-row li {
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+.dx[data-dir="b"] .ldg,
+.dx[data-dir="b"] .facts,
+.dx[data-dir="b"] .next,
+.dx[data-dir="b"] .page-head,
+.dx[data-dir="b"] .gates,
+.dx[data-dir="b"] .stats,
+.dx[data-dir="b"] .charts,
+.dx[data-dir="b"] .edges,
+.dx[data-dir="b"] .as-grid {
+  background: var(--bg);
+  background-clip: content-box;
+}
+.dx[data-dir="b"] .next-card,
+.dx[data-dir="b"] .chart,
+.dx[data-dir="b"] .chat,
+.dx[data-dir="b"] .gate,
+.dx[data-dir="b"] .as-side {
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.dx[data-dir="b"] .page-head h1 {
+  font-size: clamp(40px, 7vw, 104px);
+}
+.dx[data-dir="b"] .page-head h1 em {
+  font-style: normal;
+  background: var(--acc);
+  color: var(--on-acc);
+  padding: 0 0.1em;
+}
+.dx[data-dir="b"] .seg,
+.dx[data-dir="b"] .seg button,
+.dx[data-dir="b"] .chips button,
+.dx[data-dir="b"] .dx-dirs a {
+  border-radius: 0;
+}
+.dx[data-dir="b"] .dx-cursor::before {
+  border-radius: 0;
+  width: 2px;
+  height: 22px;
+  left: -1px;
+  top: -11px;
+  box-shadow: -10px 10px 0 -0px transparent;
+}
+.dx[data-dir="b"] .dx-cursor::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  left: -11px;
+  top: -1px;
+  background: var(--acc);
+}
+.dx[data-dir="b"] .dx-cursor[data-on="hover"]::before {
+  transform: rotate(45deg) scale(1.4);
+  background: var(--acc);
+}
+/* splash: counter boot, then scan-lines out */
+.dx[data-dir="b"] .dx-splash .sp-a,
+.dx[data-dir="b"] .dx-splash .sp-b {
+  background: var(--bg);
+}
+.dx[data-dir="b"] .dx-splash .sp-in {
+  color: var(--ink);
+}
+.dx[data-dir="b"] .dx-splash .dx-mark .m-l {
+  fill: var(--ink);
+}
+.dx[data-dir="b"] .dx-splash .sp-n {
+  font-size: clamp(48px, 9vw, 120px);
+  opacity: 1;
+  color: var(--acc-line);
+  order: -1;
+}
+.dx[data-dir="b"] .dx-splash .sp-word {
+  font-size: 14px;
+  font-family: var(--f-mono);
+}
+.dx[data-dir="b"] .dx-splash.out .sp-a {
+  transform: translateX(-101%);
+}
+.dx[data-dir="b"] .dx-splash.out .sp-b {
+  transform: translateX(101%);
+}
+.dx[data-dir="b"] .rz {
+  animation-timing-function: steps(6, end);
+  animation-duration: 420ms;
+}
