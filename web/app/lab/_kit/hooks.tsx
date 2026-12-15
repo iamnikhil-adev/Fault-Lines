@@ -53,6 +53,8 @@ export function Reveal(props: {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // First-screen blocks stay visible: hiding then fading them in delays LCP by the fade.
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.88) return;
     el.classList.add("rv");
     const io = new IntersectionObserver(
       ([e]) => {
