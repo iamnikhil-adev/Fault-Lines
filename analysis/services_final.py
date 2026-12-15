@@ -108,6 +108,38 @@ def literal_aliases(slugs: Collection[str]) -> list[tuple[str, str, int]]:
     return sorted(rows)
 
 
+def from_db(
+    connection: psycopg.Connection[Any], candidates: list[dict[str, str]], depth: dict[str, Any]
+) -> dict[str, tuple[bool | None, float | None]]:
+    """Two queries for all services: history depth for hosts the probe never saw (added to
+    `depth` in place) and the English check on each service's first SAMPLE_TEXTS texts."""
+    unseen = [
+        c["slug"] for c in candidates if c["platform"] in COLLECTED and c["slug"] not in depth
+    ]
+    for slug, first, now in connection.execute(
+        "select service_slug, min(created_at), now() from incident"
+        " where service_slug = any(%s) group by service_slug",
+        (unseen,),
+    ):
+        depth[slug] = {
+            "months_history": str(months_between((first.year, first.month), (now.year, now.month))),
+            "result": "ok",
+            "earliest_month": f"{first:%Y-%m}",
+        }
+    slugs = sorted({c["slug"] for c in candidates})
+    texts: dict[str, list[str]] = {slug: [] for slug in slugs}
+    for slug, text in connection.execute(
+        "select service_slug, text from ("
+        " select i.service_slug, i.title || ' ' || coalesce(u.body, '') as text,"
+        " row_number() over (partition by i.service_slug order by i.created_at) as n"
+        " from incident i join incident_update u on u.incident_uid = i.uid"
+        " where i.service_slug = any(%s)) t where n <= %s order by service_slug, n",
+        (slugs, SAMPLE_TEXTS),
+    ):
+        texts[slug].append(text)
+    return {slug: is_english(texts[slug]) for slug in slugs}
+
+
 def main() -> None:
     url = os.environ.get("DATABASE_URL") or DEFAULT_URL
     with (ROOT / "data" / "services.candidates.csv").open(encoding="utf-8") as f:
@@ -116,34 +148,7 @@ def main() -> None:
         depth = {r["slug"]: r for r in csv.DictReader(f)}
     cleared = cleared_slugs("docs/terms-review.md", "docs/terms-review-rest.md")
     with psycopg.connect(url) as connection:
-        for (
-            c
-        ) in candidates:  # hosts the Statuspage probe never saw: depth from the loaded incidents
-            if c["platform"] in COLLECTED and c["slug"] not in depth:
-                row = connection.execute(
-                    "select min(created_at), now() from incident where service_slug = %s",
-                    (c["slug"],),
-                ).fetchone()
-                if row and row[0]:
-                    first, now = row
-                    months = months_between((first.year, first.month), (now.year, now.month))
-                    depth[c["slug"]] = {
-                        "months_history": str(months),
-                        "result": "ok",
-                        "earliest_month": f"{first:%Y-%m}",
-                    }
-        english = {
-            slug: is_english(
-                row[0]
-                for row in connection.execute(
-                    "select i.title || ' ' || coalesce(u.body, '') from incident i"
-                    " join incident_update u on u.incident_uid = i.uid"
-                    " where i.service_slug = %s order by i.created_at limit %s",
-                    (slug, SAMPLE_TEXTS),
-                )
-            )
-            for slug in {c["slug"] for c in candidates}
-        }
+        english = from_db(connection, candidates, depth)
     rows, left_out = decide(candidates, depth, cleared, english)
     with (ROOT / "data" / "services.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, FIELDS)

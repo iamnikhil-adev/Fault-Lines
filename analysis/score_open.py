@@ -43,20 +43,21 @@ def score(connection: psycopg.Connection[Any], saved: Path = SAVED) -> str:
         return "analysis: no open incidents"
     x = np.hstack([tabular(rows, blob["fill"]), embeddings(connection, rows)])
     surv = hazard.survival(net, blob["scale"], x)
-    written = 0
-    for row, s in zip(rows, surv, strict=True):
-        q = remaining_quantiles(s, row.minutes)
-        if q is None:
-            continue
-        connection.execute(
+    scored = [
+        (row.incident_uid, VERSION, *q, now)
+        for row, s in zip(rows, surv, strict=True)
+        if (q := remaining_quantiles(s, row.minutes)) is not None
+    ]
+    with connection.cursor() as cursor:  # one round trip batch, not one statement per incident
+        cursor.executemany(
             "insert into duration_prediction (incident_uid, model_version, p10_min, p50_min,"
             " p90_min, predicted_at) values (%s, %s, %s, %s, %s, %s) on conflict"
             " (incident_uid, model_version) do update set p10_min = excluded.p10_min,"
             " p50_min = excluded.p50_min, p90_min = excluded.p90_min,"
             " predicted_at = excluded.predicted_at",
-            (row.incident_uid, VERSION, *q, now),
+            scored,
         )
-        written += 1
+    written = len(scored)
     return f"analysis: {written} of {len(rows)} open incidents scored ({VERSION})"
 
 
