@@ -1,6 +1,6 @@
 # Fault Lines: execution guide for an autonomous agent
 
-This guide turns [PLAN.md](PLAN.md) (v3) into ordered, checkable steps for a Claude agent working with as little human input as possible. **PLAN.md is the specification; this guide is the order of work.** Where they seem to disagree, PLAN.md wins; log the conflict in `docs/decisions.md` and continue.
+This guide turns [PLAN.md](PLAN.md) (v3) into ordered, checkable steps for an automated agent working with as little human input as possible. **PLAN.md is the specification; this guide is the order of work.** Where they seem to disagree, PLAN.md wins; log the conflict in `docs/decisions.md` and continue.
 
 ---
 
