@@ -2,14 +2,14 @@
 
 Four directions, each with a home page, the results page and the assistant, in light and dark. Production is untouched.
 
-Preview (Vercel preview, not production): https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app
+Preview (Vercel preview, not production): https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app
 
 | Option | Home | Results | Assistant |
 |---|---|---|---|
-| A Plate | [/lab/a](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a) | [/lab/a/results](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/results) | [/lab/a/assistant](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/assistant) |
-| B Signal | [/lab/b](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b) | [/lab/b/results](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/results) | [/lab/b/assistant](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/assistant) |
-| C Core | [/lab/c](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c) | [/lab/c/results](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/results) | [/lab/c/assistant](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/assistant) |
-| D Atlas | [/lab/d](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d) | [/lab/d/results](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/results) | [/lab/d/assistant](https://fault-lines-1edtms6rk-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/assistant) |
+| A Plate | [/lab/a](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a) | [/lab/a/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/results) | [/lab/a/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/assistant) |
+| B Signal | [/lab/b](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b) | [/lab/b/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/results) | [/lab/b/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/assistant) |
+| C Core | [/lab/c](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c) | [/lab/c/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/results) | [/lab/c/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/assistant) |
+| D Atlas | [/lab/d](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d) | [/lab/d/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/results) | [/lab/d/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/assistant) |
 
 The footer of every option has an A–D switcher. The sun/moon button switches theme (circular view-transition wipe, remembered in `localStorage`).
 
@@ -45,6 +45,6 @@ The footer of every option has an A–D switcher. The sun/moon button switches t
 - Only home, results and assistant were redesigned. Map, status, methods and service pages still use the current design.
 - No web manifest added (icons only).
 - Lighthouse was not run. Reduced motion was implemented but not tested with emulation.
-- Checked at 1280 in light and dark for all four, and at 375 for the home pages. 768 and the mobile results and assistant pages were not screenshotted. Browser-pane screenshots at 375 often caught frames before the entrance animation (hero text missing); the DOM showed the headline present and visible and no horizontal overflow.
+- Checked at 1280 in light and dark for all four. All 12 pages were checked for sideways overflow at 375 and 768 (none). Mobile and tablet results and assistant pages were spot-checked by screenshot; option D's fixed header overlapping content on scroll was found and fixed. Browser-pane screenshots at 375 often caught frames before the entrance animation (hero text missing); the DOM showed the headline present and visible and no horizontal overflow.
 - On the preview host the live feed may show stale data, likely because Appwrite and Worker CORS only allow the production host. Not verified.
 - A stray empty branch `design/redesign-v2` exists from an early mistake; safe to delete.
