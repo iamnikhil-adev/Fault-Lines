@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 import { LABEL, ORDER, type Open, type Sev, SevIcon, nameOf, openFor, sevOf, sortOpen, useLive } from "../../live";
 import { SAMPLE } from "./data";
 import { Reveal } from "./hooks";
@@ -66,7 +66,7 @@ export function Ledger({ feed }: { feed: ReturnType<typeof useFeed> }) {
       {shown.map((i, k) => {
         const sev = sevOf(i.impact);
         return (
-          <Reveal as="li" key={`${i.service}/${i.id}`} className="dx-row">
+          <Reveal as="li" key={`${i.service}/${i.id}`} className="dx-row" style={{ "--i": k % FIRST } as CSSProperties}>
             <span className="r-k" aria-hidden="true">
               {String(k + 1).padStart(2, "0")}
             </span>

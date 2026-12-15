@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { Results } from "../../lab/_kit/Results";
+import { meta } from "../../seo";
 
-export const metadata: Metadata = {
-  title: "Results · Fault Lines",
-  description:
-    "Every headline number with its baseline, the losses, the gates that failed and the limits.",
-};
+export const metadata = meta(
+  "Results",
+  "Every headline number with its baseline: the pre-registered gates that failed, duration estimates, the exploratory dependency map and the assistant's limits.",
+  "/results",
+);
 
 const REPO = "https://github.com/iamnikhil-adev/fault-lines";
 const FILE = (path: string) => `${REPO}/blob/main/${path}`;
@@ -66,19 +67,13 @@ function Table(props: { caption: string; head: string[]; rows: string[][] }) {
   );
 }
 
-export default function Results() {
+export default function ResultsPage() {
   return (
-    <main id="main" className="wrap read">
-      <h1>Results</h1>
-      <div className="prose">
-        <p>
-          Thresholds were committed before any analysis (commit{" "}
-          <a href={`${REPO}/commit/${PREREG}`}>{PREREG.slice(0, 10)}</a>, the{" "}
-          <a href={FILE("docs/preregistration.md")}>pre-registration</a>). Two
-          pre-registered gates failed; both are reported first.
-        </p>
-
-        <h2>Gates that failed</h2>
+    <Results>
+      <section className="dx-wrap full" aria-labelledby="full-h">
+        <h2 id="full-h">Every table, with its source</h2>
+        <div className="prose">
+        <h3>Gates that failed</h3>
         <Table
           caption="Failed gates"
           head={["Gate", "Result", "Line", "What changed"]}
@@ -117,7 +112,7 @@ export default function Results() {
           outputs={["docs/results/g4-test-v5.json", "docs/results/g4.json"]}
         />
 
-        <h2>Naming the upstream, all methods on the sealed test</h2>
+        <h3>Naming the upstream, all methods on the sealed test</h3>
         <Table
           caption="Sealed test, 200 updates, 109 naming an outside provider"
           head={["Method", "Recall", "Precision", "F1"]}
@@ -139,7 +134,7 @@ export default function Results() {
           outputs={["docs/results/sealed-test-methods.json"]}
         />
 
-        <h2>Duration of an open incident</h2>
+        <h3>Duration of an open incident</h3>
         <Table
           caption="Test set, incidents from 2025 onward (n = 26,877)"
           head={[
@@ -177,7 +172,7 @@ export default function Results() {
           outputs={["docs/results/prospective.json"]}
         />
 
-        <h2>Dependency map (exploratory)</h2>
+        <h3>Dependency map (exploratory)</h3>
         <p>
           Window 60 minutes, chosen by the AUC of provider-stated pairs (0.644,
           against 0.631 at 15 minutes and 0.625 at 30). 6,188 pairs tested (270
@@ -211,7 +206,7 @@ export default function Results() {
           outputs={["docs/results/dependency_map.json"]}
         />
 
-        <h2>Upstream-naming classifier</h2>
+        <h3>Upstream-naming classifier</h3>
         <Table
           caption="Hand labels, distilled classifier (bge-small), not the sealed test"
           head={["Set", "Named recall", "Named precision"]}
@@ -235,7 +230,7 @@ export default function Results() {
           outputs={["docs/results/classifier.json"]}
         />
 
-        <h2>Retrieval and answers: weak retrieval</h2>
+        <h3>Retrieval and answers: weak retrieval</h3>
         <p>
           100 questions were drafted from the data and then checked by the
           author with help from an AI tool, so this is not an independent human
@@ -265,7 +260,7 @@ export default function Results() {
           claim.
         </p>
 
-        <h2>Running the site</h2>
+        <h3>Running the site</h3>
         <Table
           caption="Backend"
           head={["Measure", "Value"]}
@@ -322,7 +317,7 @@ export default function Results() {
           <a href={FILE("docs/PROGRESS.md")}>PROGRESS.md</a>.
         </p>
 
-        <h2>Not done yet</h2>
+        <h3>Not done yet</h3>
         <ul>
           <li>A published demo video.</li>
         </ul>
@@ -330,7 +325,8 @@ export default function Results() {
           Every deviation from the plan is in the{" "}
           <a href={FILE("docs/deviations.md")}>deviations file</a>.
         </p>
-      </div>
-    </main>
+        </div>
+      </section>
+    </Results>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { bySlug, services } from "../../services-data";
+import { meta } from "../../../seo";
+import { bySlug, services } from "../../../services-data";
 import { ServiceView } from "./view";
 
 export const dynamicParams = false;
@@ -16,10 +17,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const s = bySlug[slug];
-  return {
-    title: `${s?.name ?? slug} · Fault Lines`,
-    description: `Open incidents and status page for ${s?.name ?? slug}.`,
-  };
+  const name = s?.name ?? slug;
+  return meta(
+    `${name} outages and status`,
+    `Open incidents for ${name} right now, a link to its official status page, and its role (${s?.role ?? "service"}, ${s?.category ?? "uncategorised"}) in the Fault Lines dependency tests.`,
+    `/services/${slug}`,
+  );
 }
 
 export default async function Service({ params }: { params: Promise<{ slug: string }> }) {

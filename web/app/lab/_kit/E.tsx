@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, useMemo, useState } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LABEL, ORDER, type Sev, SevIcon, sevOf } from "../../live";
 import { services } from "../../services-data";
 import EDGE_LIST from "./edges.json";
@@ -22,13 +22,55 @@ export function Arrow({ dir = "ne" }: { dir?: "ne" | "e" }) {
   );
 }
 
-export function HeroE({ feed }: { feed: ReturnType<typeof useFeed> }) {
+/** Odometer digits: each column spins a strip of 0–9 twice over and lands on its digit. */
+function Roll({ n }: { n: number | undefined }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (n === undefined) return;
+    const r = requestAnimationFrame(() => setOn(true));
+    return () => cancelAnimationFrame(r);
+  }, [n]);
+  if (n === undefined) return <span className="n">–</span>;
+  return (
+    <span className="n roll">
+      <span className="sr">{n}</span>
+      {String(n)
+        .split("")
+        .map((d, i) => (
+          <span key={i} className="roll-col" aria-hidden="true">
+            <span className="roll-strip" style={{ "--d": on ? 10 + Number(d) : 0, "--k": i } as CSSProperties}>
+              {"01234567890123456789".split("").map((c, j) => (
+                <span key={j}>{c}</span>
+              ))}
+            </span>
+          </span>
+        ))}
+    </span>
+  );
+}
+
+export function HeroE({ feed, base = "/lab/e" }: { feed: ReturnType<typeof useFeed>; base?: string }) {
   const n = feed.open?.length;
+  const card = useRef<HTMLDivElement>(null);
+  // each severity label starts at the card's centre and focuses into its own place, one after another
+  useLayoutEffect(() => {
+    const box = card.current;
+    if (!box) return;
+    const c = box.getBoundingClientRect();
+    box.querySelectorAll<HTMLElement>(".dx-split li").forEach((li, k) => {
+      const r = li.getBoundingClientRect();
+      li.style.setProperty("--fx", `${c.left + c.width / 2 - (r.left + r.width / 2)}px`);
+      li.style.setProperty("--fy", `${c.top + c.height / 2 - (r.top + r.height / 2)}px`);
+      li.style.setProperty("--k", String(k));
+    });
+  }, [feed.counts]);
   return (
     <section className="hx hero-e" aria-labelledby="top">
       <div className="dx-wrap he-in">
         <div className="he-copy">
-          <p className="kicker rz">286 public status pages, read every hour</p>
+          <p className="kicker rz">
+            <span className="e-pop">Live</span> 286 public status pages, read every hour
+          </p>
           <h1 id="top" className="rz">
             Which internet services fail <em>together</em>?
           </h1>
@@ -36,19 +78,19 @@ export function HeroE({ feed }: { feed: ReturnType<typeof useFeed> }) {
             Seven years of disclosed incidents, cut along the seams where one outage follows another.
           </p>
           <div className="he-cta rz">
-            <Link href="/lab/e/map" prefetch={false} className="e-btn e-go">
+            <Link href={`${base}/map`} prefetch={false} className="e-btn e-go">
               <span>Open the map</span>
               <Arrow dir="e" />
             </Link>
-            <Link href="/lab/e/results" prefetch={false} className="e-link e-go">
+            <Link href={`${base}/results`} prefetch={false} className="e-link e-go">
               <span>Read the results</span>
               <Arrow />
             </Link>
           </div>
         </div>
-        <div className="rd he-rd rz" aria-live="polite">
+        <div ref={card} className="rd he-rd rz" aria-live="polite">
           <p className="cnt">
-            <span className="n">{n ?? "–"}</span>
+            <Roll n={n} />
             <span className="t">open now</span>
           </p>
           <Split counts={feed.counts} />
@@ -152,7 +194,7 @@ export function MapE() {
           The <em>seams</em>, live.
         </h1>
         <p className="lead">
-          Every tracked service sits on the ring, grouped by kind. Pink lines are the 60 strongest pairs that fail
+          Every tracked service sits on the ring, grouped by kind. Blue lines are the 60 strongest pairs that fail
           together within an hour. Marks on the rim are open incidents now; shape and word give the severity.
         </p>
       </header>

@@ -1,7 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import curated from "../../assistant/curated.json";
+import curated from "./curated.json";
 import { API, nameOf } from "../../live";
 import { reduced } from "./hooks";
 import { useFeed } from "./Live";

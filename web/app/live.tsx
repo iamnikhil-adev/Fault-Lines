@@ -95,7 +95,12 @@ const APPWRITE_STALE_MIN = 150; // an hourly collector, with room for one missed
 export type Source = "appwrite" | "worker";
 type SiteRow = { ran_at: string; open_json: string };
 
+// Appwrite answers only the origins registered as web platforms in its console: production and
+// localhost. Preview deploys skip it and read the Worker, so the browser logs no CORS error.
+const APPWRITE_HOSTS = new Set(["fault-lines-eight.vercel.app", "localhost", "127.0.0.1"]);
+
 async function fromAppwrite(): Promise<{ freshness: Freshness; incidents: Open[] }> {
+  if (!APPWRITE_HOSTS.has(location.hostname)) throw new Error("Appwrite feed: origin not registered");
   const reply = await fetch(`${APPWRITE.endpoint}/tablesdb/ops/tables/site/rows/now`, {
     headers: { "X-Appwrite-Project": APPWRITE.project },
   });

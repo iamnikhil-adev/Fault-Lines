@@ -8,7 +8,7 @@ export const DIRS: { id: Dir; name: string; note: string }[] = [
   { id: "b", name: "Signal", note: "Seismograph instrument. Wide mono, lime." },
   { id: "c", name: "Core", note: "Realistic 3D core sample. Soft serif, ember." },
   { id: "d", name: "Atlas", note: "Shader contour atlas. Italic serif, sage and pink." },
-  { id: "e", name: "Seam", note: "The merge: C's black and glow, D's pink, a new strata ground." },
+  { id: "e", name: "Seam", note: "The chosen design: C's black and glow, ocean blue, strata split by a red crack." },
 ];
 
 export const HEAD = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useState, type ReactNode } from "react";
 import { DURATION, EDGES, GATES, HEAD, METHODS, PER_YEAR } from "./data";
 import { Count, Reveal } from "./hooks";
 
@@ -112,7 +112,7 @@ function Duration() {
   );
 }
 
-export function Results() {
+export function Results({ children }: { children?: ReactNode }) {
   return (
     <main id="main" className="page results">
       <header className="page-head dx-wrap">
@@ -215,6 +215,7 @@ export function Results() {
           The pooled test did not support a general upstream link, so treat single edges as leads.
         </p>
       </section>
+      {children}
     </main>
   );
 }

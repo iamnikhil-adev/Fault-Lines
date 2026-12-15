@@ -1,6 +1,56 @@
 # Redesign options
 
-## Option E, Seam: the merged design (new)
+## Round 2: option E approved, changed and rolled out to every page
+
+Design E is now the whole site, not only `/lab/e`. Preview only: nothing is pushed and production is untouched.
+
+| Page | Link |
+|---|---|
+| Home | [/](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/) |
+| Map | [/map](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/map) |
+| Services, one service | [/services](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/services), [/services/github](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/services/github) |
+| Results | [/results](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/results) |
+| Methods, status | [/methods](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/methods), [/status](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/status) |
+| Assistant | [/assistant](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/assistant) |
+
+### The eight changes
+
+1. **Ocean blue instead of pink.** Dark: accent #3ea6e0, text accent #6cc0ee. Light: #0b6aa0 buttons with white text, #0a5f8f text accent. Also changed: cursor glow, brand mark, favicon, app icons, both manifests, map lines and focus rings. Every pair passes AA; the lowest is 4.55:1 (light link text on the darkest card).
+2. **Hero count.** The "open now" number spins in like an odometer. Then the severity labels arrive one at a time, 0.65 s apart: each starts at the centre of the card, blurred and small, and slides into its place in focus. With reduced motion everything shows at once.
+3. **Left scroll indicator removed.** It was the old site's "pour level" bar, which still drew behind every page. The old header and controls are gone with it.
+4. **Open now.** The rows arrive one after another (0.14 s apart), and the text now says the list is refreshed every hour.
+5. **Background.** The thin straight line is now a red crack: irregular, with five branches and a soft glow that breathes slowly. The rock layers split along the crack's exact edge, and the right side still slips as you scroll. The crack sits at about 70% across so it stays clear of the reading column, and is fainter on phones. **Third accent: lime (#c6f23a)**, used only for the small "Live" pill on the home page (dark text on lime, 14:1). It differs from blue, red and the severity colours (red, orange, yellow).
+6. **"Built by" footer on every page:** Nikhil, a link to github.com/iamnikhil-adev and the repository; the data sources (status pages of 286 services, the Google Cloud and AWS health feeds); and the note "disclosed incidents, not all outages; a link in time is not a cause". No email or other personal details.
+7. **SEO.** The real pages are indexable; `/lab` stays noindex and is disallowed in robots.txt. Each page has its own title, description and canonical. Every page has Open Graph and Twitter cards with a new 1200×630 image (`/og.png`). The home page has JSON-LD (WebSite and Dataset). `sitemap.xml` lists the 7 pages and all 286 service pages. Each page has one h1 and ordered headings. Every image is decorative (`aria-hidden`) or has a text alternative.
+8. **Console error.** The cause: Appwrite answers only origins registered as web platforms in its console, which are production (fault-lines-eight.vercel.app) and localhost. Preview hosts get a 403 with no CORS header, which the browser logs. The Worker allows any origin. The fix is in the site, with no Worker or Terraform change: the page asks Appwrite only from those registered hosts and reads the Worker everywhere else. The preview console now has zero errors. To use Appwrite on previews as well, add a web platform for `*.vercel.app` in the Appwrite console; that is optional.
+
+### Checks
+
+- `next build` passes; every route is static.
+- **Lighthouse, mobile, on the preview:**
+
+| Page | Accessibility | Best practices | SEO | Agentic browsing |
+|---|---|---|---|---|
+| Home | 100 | 100 | 66 | 100 |
+| Map | 100 | 100 | 66 | 100 |
+| Results | 100 | 100 | 66 | 50 |
+| Assistant | 100 | 100 | 66 | 100 |
+
+- **Why SEO shows 66 on the preview:** its only failure is `is-crawlable`, and the reason is the `X-Robots-Tag: noindex` header that Vercel adds to every preview deployment. The pages carry no noindex of their own. Audited on localhost, which sends no such header, home and results score SEO 100. Production gets no such header.
+- Best practices went from 96 to 100 because the console error is gone. Results' agentic-browsing 50 is unchanged from round 1.
+- **Overflow:** 9 pages (the 8 real ones plus /lab/e), each at 375, 768 and 1280 in dark and light (54 combinations). None scrolls sideways.
+- **Reduced motion:** no splash, custom cursor, smooth scroll or running animations. The count, labels and rows show at once.
+- **Screenshots:** `docs/design-options/e2-home-1280-dark.jpg` and `e2-map-375-light.jpg`.
+
+### Not done or not verified
+
+- Speed was not re-timed. The headline, the largest paint, is unchanged from round 1 (1.66 s).
+- The real site reuses the components in `web/app/lab/_kit`; moving them out of `lab/` is a tidy-up for later.
+- Methods, status, services and the service pages keep their content and layout in E's colours and type, not a redesign of each.
+- The old 3D test page at `/lab` lost the old site header; it is a noindex test page.
+- Old rules for the previous home and header are left in `globals.css` unused.
+
+## Round 1: option E, Seam, the merged design
 
 Built from your feedback on A to D. Preview only; production untouched.
 

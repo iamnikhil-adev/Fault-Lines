@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { meta } from "../../seo";
 
-export const metadata: Metadata = {
-  title: "Methods and limits · Fault Lines",
-  description: "How the data is collected, what is measured, and what the numbers cannot show.",
-};
+export const metadata = meta(
+  "Methods and limits",
+  "How the status pages are read, how dependencies and durations are measured, and what disclosed incidents cannot show.",
+  "/methods",
+);
 
 const REPO = "https://github.com/iamnikhil-adev/fault-lines";
 

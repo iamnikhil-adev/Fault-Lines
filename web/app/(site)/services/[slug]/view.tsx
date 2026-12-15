@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 
-import { Ledger, Tile, useLive } from "../../live";
-import { bySlug } from "../../services-data";
+import { Ledger, Tile, useLive } from "../../../live";
+import { bySlug } from "../../../services-data";
 
 export function ServiceView({ slug }: { slug: string }) {
   const s = bySlug[slug];

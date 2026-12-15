@@ -1,5 +1,6 @@
-/* Option E, Seam: the merge. C's black, type and cursor glow; D's pink; a new ground of strata cut by
-   one fault that slips as the page scrolls. c.css is loaded first for the stacked cards. */
+/* Option E, Seam: C's black, type and cursor glow; an ocean-blue accent; a ground of strata split by a
+   red crack whose right side slips as the page scrolls; one lime "pop" used sparingly. c.css is loaded
+   first for the stacked cards. */
 
 .dx[data-dir="e"] {
   --radius: 16px;
@@ -15,10 +16,14 @@
   --ink2: #b8bdc3;
   --ink3: #8a9097;
   --line: #2a2e33;
-  --acc: #ff8fb1;
-  --acc-line: #ff9dbb;
-  --on-acc: #1a0910;
-  --focus: #ffb3ca;
+  --acc: #3ea6e0;
+  --acc-line: #6cc0ee;
+  --on-acc: #03121c;
+  --focus: #8fd3f5;
+  --crack: #ff4b3e;
+  --crack-glow: rgb(255 75 62 / 0.6);
+  --pop: #c6f23a;
+  --on-pop: #141417;
   --strata: rgb(255 255 255 / 0.045);
 }
 .dx[data-dir="e"][data-theme="light"] {
@@ -29,10 +34,14 @@
   --ink2: #3d3e44;
   --ink3: #5c5d64;
   --line: #c9c6ca;
-  --acc: #ff8fb1;
-  --acc-line: #b3245a;
-  --on-acc: #1a0910;
-  --focus: #b3245a;
+  --acc: #0b6aa0;
+  --acc-line: #0a5f8f;
+  --on-acc: #ffffff;
+  --focus: #0a5f8f;
+  --crack: #c4231b;
+  --crack-glow: rgb(196 35 27 / 0.32);
+  --pop: #c6f23a;
+  --on-pop: #141417;
   --strata: rgb(20 20 23 / 0.06);
 }
 html:has(.dx[data-dir="e"][data-theme="dark"]) {
@@ -54,28 +63,24 @@ html:has(.dx[data-dir="e"][data-theme="light"]) {
   border-bottom-color: transparent;
 }
 
-/* ---------- the ground: strata cut by a fault ---------- */
+/* ---------- the ground: strata split by a red crack ---------- */
 .e-ground {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  --cut: 98deg;
-  --at: 58%;
 }
 .e-ground i {
   position: absolute;
   inset: 0;
-}
-.eg-l,
-.eg-r {
   background: repeating-linear-gradient(180deg, var(--strata) 0 1px, transparent 1px 26px);
 }
+/* the two blocks meet along the crack's trunk (same points as the drawn path in Shell.tsx) */
 .eg-l {
-  mask-image: linear-gradient(var(--cut), #000 var(--at), transparent var(--at));
+  clip-path: polygon(0 0, 77% 0, 75.5% 6%, 76.8% 11%, 74.6% 17%, 75.4% 22%, 73.2% 29%, 74.9% 34%, 72.8% 41%, 73.6% 47%, 71.4% 53%, 73% 58%, 70.9% 65%, 71.8% 71%, 69.6% 77%, 71.1% 83%, 69% 89%, 70.2% 95%, 68.6% 100%, 0 100%);
 }
 .eg-r {
-  mask-image: linear-gradient(var(--cut), transparent var(--at), #000 var(--at));
+  clip-path: polygon(77% 0, 100% 0, 100% 100%, 68.6% 100%, 70.2% 95%, 69% 89%, 71.1% 83%, 69.6% 77%, 71.8% 71%, 70.9% 65%, 73% 58%, 71.4% 53%, 73.6% 47%, 72.8% 41%, 74.9% 34%, 73.2% 29%, 75.4% 22%, 74.6% 17%, 76.8% 11%, 75.5% 6%);
   /* the right block drops half a stratum over the page, so the lines stop meeting */
   animation: eg-slip linear both;
   animation-timeline: scroll(root);
@@ -85,41 +90,40 @@ html:has(.dx[data-dir="e"][data-theme="light"]) {
     transform: translateY(13px);
   }
 }
-.eg-seam {
-  background:
-    linear-gradient(var(--cut), transparent calc(var(--at) - 0.6px), var(--acc) var(--at), transparent calc(var(--at) + 0.6px)),
-    linear-gradient(
-      var(--cut),
-      transparent calc(var(--at) - 90px),
-      color-mix(in oklab, var(--acc) 9%, transparent) var(--at),
-      transparent calc(var(--at) + 90px)
-    );
-  /* a slow pulse of light travels down the seam */
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.25), #000 var(--y, 40%), rgb(0 0 0 / 0.25) calc(var(--y, 40%) + 30%));
-  animation: eg-run 14s ease-in-out infinite alternate;
-  opacity: 0.8;
+.eg-crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--crack);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--crack-glow)) drop-shadow(0 0 10px var(--crack-glow));
+  opacity: 0.85;
+  animation: eg-glow 7s ease-in-out infinite alternate;
 }
-@property --y {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 40%;
+.eg-crack .t {
+  stroke-width: 1.6px;
 }
-@keyframes eg-run {
-  from {
-    --y: -10%;
-  }
+.eg-crack .b {
+  stroke-width: 1px;
+  opacity: 0.75;
+}
+@keyframes eg-glow {
   to {
-    --y: 90%;
+    opacity: 0.55;
   }
 }
 @media (max-width: 760px) {
-  .e-ground {
-    --cut: 100deg;
-    --at: 72%;
+  .eg-crack {
+    opacity: 0.4;
+    animation: none;
   }
 }
 
-/* ---------- cursor: C's glow, in pink ---------- */
+/* ---------- cursor: C's glow, in blue ---------- */
 .dx[data-dir="e"] .dx-cursor::before {
   width: 14px;
   height: 14px;
@@ -595,8 +599,15 @@ html:has(.dx[data-dir="e"])::view-transition-new(root) {
 
 @media (prefers-reduced-motion: reduce) {
   .eg-r,
-  .eg-seam {
+  .eg-crack,
+  .he-rd .dx-split li {
     animation: none;
+  }
+  .roll-strip {
+    transition: none !important;
+  }
+  .dx[data-dir="e"] .dx-row.rv {
+    transition-delay: 0ms !important;
   }
   .e-arw svg {
     transition: none;
@@ -617,4 +628,218 @@ html:has(.dx[data-dir="e"])::view-transition-new(root) {
   from {
     transform: translateY(18px);
   }
+}
+
+/* ---------- the third accent: lime, used for a few small pills only ---------- */
+.e-pop {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--pop);
+  color: var(--on-pop);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+/* ---------- hero count: odometer digits, then the severity labels focus in one by one ---------- */
+.roll {
+  display: inline-flex;
+}
+.roll-col {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+}
+.roll-strip {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(calc(var(--d) * -1em));
+  transition: transform 1500ms cubic-bezier(0.2, 0.85, 0.2, 1) calc(var(--k) * 140ms);
+}
+.roll-strip span {
+  display: block;
+  height: 1em;
+}
+.dx .he-rd .rd .n,
+.dx .he-rd .n {
+  line-height: 1;
+}
+.he-rd .dx-split li {
+  animation: e-focus 1100ms var(--ease) both;
+  animation-delay: calc(1500ms + var(--k, 0) * 650ms);
+}
+@keyframes e-focus {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+/* ---------- open now: rows arrive one at a time ---------- */
+.dx[data-dir="e"] .dx-row.rv {
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+
+/* ---------- footer: built by, data sources, more ---------- */
+.dx-foot-cols {
+  display: grid;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+@media (min-width: 760px) {
+  .dx-foot-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.dx-foot-cols h2 {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 10px;
+}
+.dx-foot-cols p {
+  color: var(--ink2);
+  max-width: 40ch;
+}
+.dx-foot-cols p + p {
+  margin-top: 6px;
+}
+.dx-foot-cols a {
+  color: var(--ink);
+  text-decoration-color: var(--acc-line);
+  text-underline-offset: 0.2em;
+}
+.dx-foot-cols a {
+  display: inline-block;
+  min-height: 24px;
+}
+
+/* ---------- the older pages (methods, status, services, a service) in E's tokens and type ---------- */
+.dx[data-dir="e"] {
+  --ground: var(--bg);
+  --raised: var(--bg2);
+  --higher: var(--bg3);
+  --rule: var(--line);
+  --ink-2: var(--ink2);
+  --ink-3: var(--ink3);
+  --minor: var(--min);
+  --major: var(--maj);
+  --critical: var(--crit);
+  --id-1: var(--acc-line);
+  --id-2: var(--ink2);
+  --id-3: var(--maj);
+  --id-4: var(--ink3);
+  --font-ui: var(--f-body), system-ui, sans-serif;
+  --font-read: var(--f-body), system-ui, sans-serif;
+}
+.dx[data-dir="e"] .wrap {
+  max-width: 1320px;
+  padding-inline: var(--gut);
+}
+.dx[data-dir="e"] .read {
+  padding-block: 72px 96px;
+}
+.dx[data-dir="e"] .read h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+  margin-bottom: 32px;
+}
+.dx[data-dir="e"] .read .prose,
+.dx[data-dir="e"] .full .prose {
+  max-width: 72ch;
+}
+.dx[data-dir="e"] :is(.prose, .read) h2,
+.dx[data-dir="e"] .full h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 40px);
+  margin-top: 48px;
+  margin-bottom: 12px;
+}
+.dx[data-dir="e"] .prose p,
+.dx[data-dir="e"] .prose li {
+  color: var(--ink2);
+}
+.dx[data-dir="e"] .prose a,
+.dx[data-dir="e"] .read a:not(.btn, .dir-link) {
+  color: var(--ink);
+  text-decoration-color: var(--acc-line);
+}
+.dx[data-dir="e"] .prose ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+.dx[data-dir="e"] .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--on-acc);
+  font-weight: 600;
+  text-decoration: none;
+}
+.dx[data-dir="e"] .full {
+  padding-block: 24px 96px;
+}
+.dx[data-dir="e"] .full > h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 64px);
+}
+.dx[data-dir="e"] .table-wrap {
+  overflow-x: auto;
+  margin-block: 16px;
+}
+.dx[data-dir="e"] .table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+.dx[data-dir="e"] .table-wrap :is(td, th) {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.dx[data-dir="e"] .table-wrap caption {
+  text-align: left;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink3);
+  padding-bottom: 8px;
+}
+.dx[data-dir="e"] .source {
+  font-size: 14px;
+  color: var(--ink3);
+}
+
+.dx[data-dir="e"] .prose p + p,
+.dx[data-dir="e"] .prose ul + p,
+.dx[data-dir="e"] .prose p + ul {
+  margin-top: 1em;
 }

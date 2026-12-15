@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API, useLive } from "../live";
+import { API, useLive } from "../../live";
 
 type Release = { id: string; dataCutoff: string } | null;
 type Slo = { status: string; p95_minutes?: number; slo_minutes: number; samples?: number };

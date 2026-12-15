@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 
 export const reduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,7 +43,12 @@ export function useProgress(ref: RefObject<HTMLElement | null>, cb?: (p: number)
 }
 
 /** Adds .in once the element enters the viewport. Content is visible without JS. */
-export function Reveal(props: { children: ReactNode; className?: string; as?: "div" | "section" | "li" }) {
+export function Reveal(props: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  as?: "div" | "section" | "li";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -63,7 +68,7 @@ export function Reveal(props: { children: ReactNode; className?: string; as?: "d
   }, []);
   const Tag = props.as ?? "div";
   return (
-    <Tag ref={ref as never} className={props.className}>
+    <Tag ref={ref as never} className={props.className} style={props.style}>
       {props.children}
     </Tag>
   );

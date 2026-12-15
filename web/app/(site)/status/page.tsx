@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { meta } from "../../seo";
 import { Panel } from "./panel";
 
-export const metadata: Metadata = {
-  title: "Status · Fault Lines",
-  description: "How fresh this site's data is, and whether its collector is running.",
-};
+export const metadata = meta(
+  "Site status",
+  "How fresh this site's data is, when the hourly collector last ran, and which feed the live pages are reading.",
+  "/status",
+);
 
 export default function Status() {
   return (

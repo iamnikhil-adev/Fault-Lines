@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { services } from "../../services-data";
 import { DIRS, type Dir } from "./data";
 import { reduced } from "./hooks";
 
-const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+const GH = "https://github.com/iamnikhil-adev";
+const REPO = `${GH}/fault-lines`;
 
 /** The mark: two blocks of a cut, the right one slipped down along the fault. */
 export function Mark({ size = 28 }: { size?: number }) {
@@ -77,7 +79,7 @@ function ThemeSwitch() {
 }
 
 /** First visit in a session only. CSS removes it on its own if scripts never run. */
-function Splash({ dir }: { dir: Dir }) {
+function Splash({ dir }: { dir: string }) {
   const [gone, setGone] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -186,30 +188,121 @@ function useSmooth() {
   }, []);
 }
 
-export function Shell({ dir, children }: { dir: Dir; children: ReactNode }) {
+// The crack's trunk follows the same points as the strata clip-paths in e.css; the branches are extra.
+const CRACK =
+  "M77 0 75.5 6 76.8 11 74.6 17 75.4 22 73.2 29 74.9 34 72.8 41 73.6 47 71.4 53 73 58 70.9 65 71.8 71 69.6 77 71.1 83 69 89 70.2 95 68.6 100";
+const BRANCHES = [
+  "M74.6 17 77.2 18.6 79.4 18 82.8 21.5",
+  "M73.2 29 70.6 30.8 68.1 30.2 65.6 32.4",
+  "M71.4 53 74.3 55.2 75.6 58.8 78.4 61",
+  "M69.6 77 66.8 79.2 65.4 83.6 62.2 85",
+  "M70.9 65 68.7 66.4",
+];
+
+/** The real site's pages; the lab options link only to their own three or four. */
+const SITE_LINKS = [
+  { href: "/", label: "Live" },
+  { href: "/map", label: "Map" },
+  { href: "/services", label: "Services" },
+  { href: "/results", label: "Results" },
+  { href: "/methods", label: "Methods" },
+  { href: "/assistant", label: "Assistant" },
+];
+
+/** Shared by every page: who built it, where the data comes from, and its limits. */
+function Foot({ dir, site }: { dir: Dir; site: boolean }) {
+  const name = DIRS.find((d) => d.id === dir)?.name;
+  return (
+    <footer className="dx-foot">
+      <div className="dx-wrap">
+        <p className="dx-foot-big">Disclosed incidents, not all outages. A link in time is not a cause.</p>
+        <div className="dx-foot-cols">
+          <section aria-labelledby="ft-by">
+            <h2 id="ft-by">Built by</h2>
+            <p>
+              Nikhil, as an open research project. <a href={GH}>GitHub: iamnikhil-adev</a>
+            </p>
+            <p>
+              <a href={REPO}>Source code, plan and every decision</a>
+            </p>
+          </section>
+          <section aria-labelledby="ft-data">
+            <h2 id="ft-data">Data sources</h2>
+            <p>
+              The public status pages of {services.length} services, the Google Cloud service health feed and the
+              AWS health dashboard. Titles and short excerpts only; raw pages are never republished.
+            </p>
+          </section>
+          <section aria-labelledby="ft-more">
+            <h2 id="ft-more">More</h2>
+            <p>
+              <Link href="/methods" prefetch={false}>
+                Methods and limits
+              </Link>
+            </p>
+            <p>
+              <Link href="/status" prefetch={false}>
+                Is the collector running?
+              </Link>
+            </p>
+          </section>
+        </div>
+        {!site && (
+          <>
+            <nav aria-label="Design options" className="dx-dirs">
+              <span>Option</span>
+              {DIRS.map((d) => (
+                <Link
+                  key={d.id}
+                  href={`/lab/${d.id}`}
+                  prefetch={false}
+                  aria-current={d.id === dir ? "true" : undefined}
+                  title={d.note}
+                >
+                  {d.id.toUpperCase()} {d.name}
+                </Link>
+              ))}
+            </nav>
+            <p className="dx-foot-note">
+              Design option {dir.toUpperCase()}, {name}. Preview only.
+            </p>
+          </>
+        )}
+      </div>
+    </footer>
+  );
+}
+
+export function Shell({ dir, site = false, children }: { dir: Dir; site?: boolean; children: ReactNode }) {
   useSmooth();
   const path = usePathname() ?? "";
   const [menu, setMenu] = useState(false);
-  const base = `/lab/${dir}`;
-  const name = DIRS.find((d) => d.id === dir)?.name;
-  const links = [
-    { href: base, label: "Live" },
-    { href: `${base}/results`, label: "Results" },
-    ...(dir === "e" ? [{ href: `${base}/map`, label: "Map" }] : []),
-    { href: `${base}/assistant`, label: "Assistant" },
-  ];
-  const here = (href: string) => path.replace(/\/$/, "") === href;
+  const base = site ? "" : `/lab/${dir}`;
+  const links = site
+    ? SITE_LINKS
+    : [
+        { href: base, label: "Live" },
+        { href: `${base}/results`, label: "Results" },
+        ...(dir === "e" ? [{ href: `${base}/map`, label: "Map" }] : []),
+        { href: `${base}/assistant`, label: "Assistant" },
+      ];
+  const here = (href: string) => (path.replace(/\/$/, "") || "/") === href || (href === "/services" && path.startsWith("/services/"));
   useEffect(() => setMenu(false), [path]);
 
   return (
     <>
-      <Splash dir={dir} />
+      <Splash dir={site ? "site" : dir} />
       <Cursor />
       {dir === "e" && (
         <div className="e-ground" aria-hidden="true">
           <i className="eg-l" />
           <i className="eg-r" />
-          <i className="eg-seam" />
+          <svg className="eg-crack" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path className="t" vectorEffect="non-scaling-stroke" d={CRACK} />
+            {BRANCHES.map((d) => (
+              <path key={d} className="b" vectorEffect="non-scaling-stroke" d={d} />
+            ))}
+          </svg>
         </div>
       )}
       <a className="dx-skip" href="#main">
@@ -217,7 +310,7 @@ export function Shell({ dir, children }: { dir: Dir; children: ReactNode }) {
       </a>
       <header className="dx-bar">
         <div className="dx-wrap dx-bar-in">
-          <Link href={base} prefetch={false} className="dx-brand" aria-label="Fault Lines, live view">
+          <Link href={base || "/"} prefetch={false} className="dx-brand" aria-label="Fault Lines, live view">
             <Mark />
             <span>Fault Lines</span>
           </Link>
@@ -245,34 +338,7 @@ export function Shell({ dir, children }: { dir: Dir; children: ReactNode }) {
         </div>
       </header>
       {children}
-      <footer className="dx-foot">
-        <div className="dx-wrap">
-          <p className="dx-foot-big">
-            Disclosed incidents, not all outages. A link in time is not a cause.
-          </p>
-          <div className="dx-foot-row">
-            <p>
-              Built from the public status pages of 286 services. Titles and short excerpts only.{" "}
-              <a href={REPO}>Source and plan</a>
-            </p>
-            <nav aria-label="Design options" className="dx-dirs">
-              <span>Option</span>
-              {DIRS.map((d) => (
-                <Link
-                  key={d.id}
-                  href={`/lab/${d.id}`}
-                  prefetch={false}
-                  aria-current={d.id === dir ? "true" : undefined}
-                  title={d.note}
-                >
-                  {d.id.toUpperCase()} {d.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <p className="dx-foot-note">Design option {dir.toUpperCase()}, {name}. Preview only.</p>
-        </div>
-      </footer>
+      <Foot dir={dir} site={site} />
     </>
   );
 }

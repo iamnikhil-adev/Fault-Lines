@@ -59,16 +59,15 @@ function StackC() {
   );
 }
 
-export function Home({ dir }: { dir: Dir }) {
+export function Home({ dir, base = `/lab/${dir}` }: { dir: Dir; base?: string }) {
   const feed = useFeed();
-  const base = `/lab/${dir}`;
   return (
     <main id="main" className="home">
       {dir === "a" && <HeroA feed={feed} />}
       {dir === "b" && <HeroB feed={feed} />}
       {dir === "c" && <HeroC feed={feed} />}
       {dir === "d" && <HeroD feed={feed} />}
-      {dir === "e" && <HeroE feed={feed} />}
+      {dir === "e" && <HeroE feed={feed} base={base} />}
 
       <Marquee />
 
@@ -80,7 +79,7 @@ export function Home({ dir }: { dir: Dir }) {
       <section className="ldg dx-wrap" id="open" aria-labelledby="open-h">
         <div className="sec-head">
           <h2 id="open-h">Open now</h2>
-          <p className="lead">Declared and not yet resolved. Scheduled maintenance is left out.</p>
+          <p className="lead">Declared and not yet resolved, refreshed every hour. Scheduled maintenance is left out.</p>
         </div>
         <Ledger feed={feed} />
       </section>

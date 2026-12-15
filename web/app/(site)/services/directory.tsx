@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-import { LABEL, ORDER, SevIcon, Tile, sevOf, useLive } from "../live";
-import { type ServiceInfo, services } from "../services-data";
+import { LABEL, ORDER, SevIcon, Tile, sevOf, useLive } from "../../live";
+import { type ServiceInfo, services } from "../../services-data";
 
 const byName = (a: ServiceInfo, b: ServiceInfo): number => a.name.localeCompare(b.name);
 
