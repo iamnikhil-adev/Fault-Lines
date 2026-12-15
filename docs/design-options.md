@@ -6,12 +6,12 @@ Design E is now the whole site, not only `/lab/e`. Preview only: nothing is push
 
 | Page | Link |
 |---|---|
-| Home | [/](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/) |
-| Map | [/map](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/map) |
-| Services, one service | [/services](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/services), [/services/github](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/services/github) |
-| Results | [/results](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/results) |
-| Methods, status | [/methods](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/methods), [/status](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/status) |
-| Assistant | [/assistant](https://fault-lines-h88w0egww-chandwaninikhilmohan-4341s-projects.vercel.app/assistant) |
+| Home | [/](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/) |
+| Map | [/map](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/map) |
+| Services, one service | [/services](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/services), [/services/github](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/services/github) |
+| Results | [/results](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/results) |
+| Methods, status | [/methods](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/methods), [/status](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/status) |
+| Assistant | [/assistant](https://fault-lines-lkpavkdrx-chandwaninikhilmohan-4341s-projects.vercel.app/assistant) |
 
 ### The eight changes
 
