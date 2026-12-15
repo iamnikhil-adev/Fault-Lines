@@ -46,6 +46,3 @@ worker/.wrangler/
 *.tfplan
 infra/terraform/tfplan
 infra/terraform/tfplan*
-
-# local assistant workspace, never committed
-.claude/
