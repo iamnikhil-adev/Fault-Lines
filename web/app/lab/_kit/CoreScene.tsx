@@ -173,7 +173,7 @@ export default function CoreScene(props: Props) {
       className="core-canvas"
       dpr={[1, 1.75]}
       shadows
-      camera={{ position: [5.2, 3.3, 6.4], fov: 30 }}
+      camera={{ position: [6.1, 3.9, 7.6], fov: 30 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ camera }) => camera.lookAt(0, -0.15, 0)}
     >

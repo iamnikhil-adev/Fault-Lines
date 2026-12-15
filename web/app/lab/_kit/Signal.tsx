@@ -5,7 +5,7 @@ import { EDGES } from "./data";
 import { reduced, useProgress, useThemeVars } from "./hooks";
 import { Checked, Split, type useFeed } from "./Live";
 
-const VARS = ["--ink", "--ink3", "--line", "--acc", "--f-mono"] as const;
+const VARS = ["--ink", "--ink3", "--line", "--acc-line", "--f-mono"] as const;
 
 /** Three seismograph channels. Amplitude follows the live open-incident count; the pointer adds a tremor. */
 function Seismo({ energy }: { energy: number }) {
@@ -56,7 +56,7 @@ function Seismo({ energy }: { energy: number }) {
       ctx.stroke();
       for (let c = 0; c < N; c++) {
         const mid = lane * c + lane / 2;
-        ctx.strokeStyle = c === 0 ? vars["--acc"] : vars["--ink"];
+        ctx.strokeStyle = c === 0 ? vars["--acc-line"] : vars["--ink"];
         ctx.lineWidth = c === 0 ? 1.6 : 1.1;
         ctx.beginPath();
         for (let i = 0; i < len; i++) {
