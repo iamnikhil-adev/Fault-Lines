@@ -51,13 +51,27 @@
   let choices = [];
   const skipped = [];
 
+  // Optimistic saves: the next item shows at once while the label is posted. Items still being
+  // saved are left out of the next fetch; a failed save brings its item back with the answers kept.
+  const saving = new Map();
+
   async function next() {
-    const query = skipped.length ? `?skip=${encodeURIComponent(skipped.join(","))}` : "";
+    const skip = [...skipped, ...saving.keys()];
+    const query = skip.length ? `?skip=${encodeURIComponent(skip.join(","))}` : "";
     const data = await (await fetch("/api/next" + query)).json();
+    if (data.item && saving.has(data.item.update_uid)) {
+      // only items being saved are left: wait for those saves, then ask again
+      await Promise.allSettled(saving.values());
+      return next();
+    }
     $("progress").textContent = data.item
       ? `${data.total - data.left} of ${data.total} done, ${data.left} to go`
       : `All ${data.total} done. You can close this tab.`;
-    current = data.item;
+    show(data.item);
+  }
+
+  function show(item) {
+    current = item;
     $("item").hidden = !current;
     if (!current) return;
     // textContent only: status-page text is untrusted
@@ -87,17 +101,31 @@
 
   async function save(event) {
     event?.preventDefault();
-    const reply = await fetch("/api/label", {
+    if (!current) return;
+    const item = current;
+    const label = {
+      update_uid: item.update_uid,
+      upstream_named: $("provider").value.trim(),
+      stated_start_at: $("start").value.trim() || null,
+    };
+    const post = fetch("/api/label", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        update_uid: current.update_uid,
-        upstream_named: $("provider").value.trim(),
-        stated_start_at: $("start").value.trim() || null,
-      }),
-    });
-    if (reply.ok) return next();
-    $("error").textContent = (await reply.json()).detail;
+      body: JSON.stringify(label),
+    }).catch(() => null);
+    saving.set(item.update_uid, post);
+    const moved = next();
+    const reply = await post;
+    saving.delete(item.update_uid);
+    if (reply?.ok) return moved;
+    await moved;
+    const detail = reply ? (await reply.json().catch(() => ({}))).detail ?? `HTTP ${reply.status}` : "server unreachable";
+    // roll back: the failed item returns with what was typed, and the error says why
+    show(item);
+    $("provider").value = label.upstream_named;
+    $("start").value = label.stated_start_at ?? "";
+    render();
+    $("error").textContent = `Not saved: ${detail}`;
   }
 
   function choose(value) {
