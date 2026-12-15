@@ -1,13 +1,14 @@
 // Real figures, copied from docs/results (dependency_map.json, sealed test, g3-full) and the
 // results page. The lab pages only restyle them; nothing here is invented.
 
-export type Dir = "a" | "b" | "c" | "d";
+export type Dir = "a" | "b" | "c" | "d" | "e";
 
 export const DIRS: { id: Dir; name: string; note: string }[] = [
   { id: "a", name: "Plate", note: "Editorial survey plate. Serif, paper, lilac." },
   { id: "b", name: "Signal", note: "Seismograph instrument. Wide mono, lime." },
   { id: "c", name: "Core", note: "Realistic 3D core sample. Soft serif, ember." },
   { id: "d", name: "Atlas", note: "Shader contour atlas. Italic serif, sage and pink." },
+  { id: "e", name: "Seam", note: "The merge: C's black and glow, D's pink, a new strata ground." },
 ];
 
 export const HEAD = {

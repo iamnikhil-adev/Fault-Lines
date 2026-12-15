@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { services } from "../../services-data";
 import { HeroD, RevealD } from "./Atlas";
 import { HeroC } from "./Core";
+import { Arrow, HeroE } from "./E";
 import { type Dir, EDGES, HEAD } from "./data";
 import { Count, Reveal } from "./hooks";
 import { Ledger, useFeed } from "./Live";
@@ -67,12 +68,13 @@ export function Home({ dir }: { dir: Dir }) {
       {dir === "b" && <HeroB feed={feed} />}
       {dir === "c" && <HeroC feed={feed} />}
       {dir === "d" && <HeroD feed={feed} />}
+      {dir === "e" && <HeroE feed={feed} />}
 
       <Marquee />
 
       {dir === "a" && <SlipA />}
       {dir === "b" && <CascadeB />}
-      {dir === "c" && <StackC />}
+      {(dir === "c" || dir === "e") && <StackC />}
       {dir === "d" && <RevealD />}
 
       <section className="ldg dx-wrap" id="open" aria-labelledby="open-h">
@@ -109,19 +111,27 @@ export function Home({ dir }: { dir: Dir }) {
       </section>
 
       <section className="next dx-wrap" aria-label="Go further">
-        <Link href={`${base}/results`} prefetch={false} className="next-card">
+        <Link href={`${base}/results`} prefetch={false} className="next-card e-go">
           <span className="nc-k">Results</span>
           <span className="nc-t">Every number, with its baseline and the gates that failed.</span>
-          <span className="nc-arrow" aria-hidden="true">
-            ↗
-          </span>
+          {dir === "e" ? (
+            <Arrow />
+          ) : (
+            <span className="nc-arrow" aria-hidden="true">
+              ↗
+            </span>
+          )}
         </Link>
-        <Link href={`${base}/assistant`} prefetch={false} className="next-card">
+        <Link href={`${base}/assistant`} prefetch={false} className="next-card e-go">
           <span className="nc-k">Assistant</span>
           <span className="nc-t">Is it upstream right now? Search six months of incidents.</span>
-          <span className="nc-arrow" aria-hidden="true">
-            ↗
-          </span>
+          {dir === "e" ? (
+            <Arrow />
+          ) : (
+            <span className="nc-arrow" aria-hidden="true">
+              ↗
+            </span>
+          )}
         </Link>
       </section>
     </main>

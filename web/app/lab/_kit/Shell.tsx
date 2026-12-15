@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { DIRS, type Dir } from "./data";
 import { reduced } from "./hooks";
 
@@ -30,9 +30,13 @@ function ThemeSwitch() {
     } catch {}
     setTheme(root.dataset.theme === "light" ? "light" : "dark");
   }, []);
-  const flip = () => {
+  const flip = (e: MouseEvent<HTMLButtonElement>) => {
     const root = document.querySelector<HTMLElement>(".dx");
     if (!root) return;
+    // the wipe grows from the switch itself, wherever the header puts it
+    const r = e.currentTarget.getBoundingClientRect();
+    document.documentElement.style.setProperty("--wx", `${r.left + r.width / 2}px`);
+    document.documentElement.style.setProperty("--wy", `${r.top + r.height / 2}px`);
     const next = theme === "dark" ? "light" : "dark";
     const apply = () => {
       root.dataset.theme = next;
@@ -191,6 +195,7 @@ export function Shell({ dir, children }: { dir: Dir; children: ReactNode }) {
   const links = [
     { href: base, label: "Live" },
     { href: `${base}/results`, label: "Results" },
+    ...(dir === "e" ? [{ href: `${base}/map`, label: "Map" }] : []),
     { href: `${base}/assistant`, label: "Assistant" },
   ];
   const here = (href: string) => path.replace(/\/$/, "") === href;
@@ -200,6 +205,13 @@ export function Shell({ dir, children }: { dir: Dir; children: ReactNode }) {
     <>
       <Splash dir={dir} />
       <Cursor />
+      {dir === "e" && (
+        <div className="e-ground" aria-hidden="true">
+          <i className="eg-l" />
+          <i className="eg-r" />
+          <i className="eg-seam" />
+        </div>
+      )}
       <a className="dx-skip" href="#main">
         Skip to content
       </a>

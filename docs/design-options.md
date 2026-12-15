@@ -1,15 +1,77 @@
 # Redesign options
 
+## Option E, Seam: the merged design (new)
+
+Built from your feedback on A to D. Preview only; production untouched.
+
+| Page | Link |
+|---|---|
+| Home | [/lab/e](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/e) |
+| Map (new) | [/lab/e/map](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/e/map) |
+| Results | [/lab/e/results](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/e/results) |
+| Assistant | [/lab/e/assistant](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/e/assistant) |
+
+### Your ten points
+
+1. **Cursor glow from C:** kept as is: the glowing dot that follows the pointer, now pink. It only appears with a mouse or trackpad.
+2. **Pink from D, black from C:** C's near-black (#0f1113) is the dark base and D's pink (#ff8fb1) the accent. In light theme the base is a cool grey and the pink darkens to #b3245a so text stays readable. C's fonts (Fraunces, Hanken Grotesk, IBM Plex Mono) are kept.
+3. **New background:** faint horizontal rock layers cut by one diagonal fault. A thin pink line glows along the fault, with a slow pulse of light running down it. As you scroll, the right-hand block slips half a layer, so the lines stop meeting. It is pure CSS, with no canvas or WebGL, and it stops under reduced motion.
+4. **New arrow effect:** on hover or keyboard focus, the arrow leaves along its own direction and a twin slides in behind it. Diagonal arrows go up and right, the button arrow goes straight right. It is used on the hero buttons, the next cards and the map's service links.
+5. **Running names:** the service-name marquee no longer pauses under the pointer. A hovered name only turns pink.
+6. **New map page:** all 286 services sit on a ring, grouped by category. Pink curves show the 60 strongest pairs from `dependency_map.json`, thicker for higher lift. Open incidents are marked on the rim with C's severity rule: colour, plus shape (diamond critical, triangle major, ring minor or notice), plus the word in the list. Hover or click a service, or type its name, to light up its pairs and see the partners with their lift. Below the ring are "Affected now" buttons and a full directory by category, so nothing depends on the drawing.
+7. **Theme switch:** 1150ms instead of 520ms, with a gentle ease-in-out. The circle now grows from the switch itself and has a soft 120px edge instead of a hard one. Under reduced motion the theme changes instantly.
+8. **Card cover-up:** C's "The strongest pairs" stacked sticky cards, in the new palette.
+9. **Favicon of C:** C's mark is used unchanged for the favicon and the 180, 192 and 512 icons. A web manifest was added (`/lab-icons/e.webmanifest`).
+10. **Assistant:** all four options already shared one assistant (reviewed answers that stream in with sources, suggested questions, and the "Is it upstream now?" panel). E keeps all of it, styled in the merged look.
+
+### How I read the unclear points (please correct me)
+
+- **3, "Background of none":** none of the four backgrounds suited you, so E has a new one, not reused from A to D.
+- **4, "The arrow effect of none":** none of the arrow effects suited you, so I designed a new hover motion for link and button arrows. I left the pointer itself as C's glow, since you asked for that in point 1.
+- **10, "Merge Assistant":** one assistant page in the merged design that keeps the best of the four. Since they already shared their features, the merge is mostly visual.
+
+### Checks
+
+- **Widths and themes:** 375, 768 and 1280, light and dark, on home, map and assistant. No sideways overflow.
+- **Problems fixed during checks:** on the map, the selected service's pairs were not highlighting in light theme, the category labels crowded each other on the left, and the count at the centre sat on top of the lines. On phones the ring labels are hidden; the directory below lists every category.
+- **Reduced motion** (emulated in Playwright): no splash, custom cursor, smooth scroll or running animation, and every element is visible. The theme changes instantly.
+- **Lighthouse mobile** on the preview:
+
+| Page | Accessibility | Best practices | SEO |
+|---|---|---|---|
+| Home | 100 | 96 | 60 |
+| Map | 100 | 96 | 60 |
+| Results | 100 | 100 | 60 |
+| Assistant | 100 | 96 | 60 |
+
+  - SEO is 60 only because the lab pages are marked `noindex` on purpose.
+  - The 96s come from one console error: the Appwrite feed refuses requests from the preview host (CORS; confirmed in the console). The page then falls back to the Worker API.
+  - The Lighthouse tool here leaves out the performance category, so load speed was measured with a separate trace on throttled mobile (Slow 4G, CPU 4x): LCP 1.66s and CLS 0.05 on the home page. The first trace showed LCP 2.59s because the headline faded in from invisible; it now only rises into place.
+
+![E home, dark](design-options/e-1280-dark.jpg) ![E home, light](design-options/e-1280-light.jpg)
+![Strongest pairs cards](design-options/e-pairs-cards.jpg) ![Map, 768 dark](design-options/e-map-768-dark.jpg)
+![Map, 375 dark](design-options/e-map-375-dark.jpg) ![Assistant, 768 dark](design-options/e-assistant-768-dark.jpg)
+
+### Not done
+
+- Only the E pages use the new design. Rolling it out to every page is the later task.
+- The map has no zoom or pan; the ring is built for overview and the list below for detail.
+- Load speed was measured on the home page only.
+
+---
+
+## Options A to D
+
 Four directions, each with a home page, the results page and the assistant, in light and dark. Production is untouched.
 
-Preview (Vercel preview, not production): https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app
+Preview (Vercel preview, not production): https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app
 
 | Option | Home | Results | Assistant |
 |---|---|---|---|
-| A Plate | [/lab/a](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a) | [/lab/a/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/results) | [/lab/a/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/assistant) |
-| B Signal | [/lab/b](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b) | [/lab/b/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/results) | [/lab/b/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/assistant) |
-| C Core | [/lab/c](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c) | [/lab/c/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/results) | [/lab/c/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/assistant) |
-| D Atlas | [/lab/d](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d) | [/lab/d/results](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/results) | [/lab/d/assistant](https://fault-lines-rimoxo7x8-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/assistant) |
+| A Plate | [/lab/a](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a) | [/lab/a/results](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/results) | [/lab/a/assistant](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/a/assistant) |
+| B Signal | [/lab/b](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b) | [/lab/b/results](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/results) | [/lab/b/assistant](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/b/assistant) |
+| C Core | [/lab/c](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c) | [/lab/c/results](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/results) | [/lab/c/assistant](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/c/assistant) |
+| D Atlas | [/lab/d](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d) | [/lab/d/results](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/results) | [/lab/d/assistant](https://fault-lines-hqxog7kio-chandwaninikhilmohan-4341s-projects.vercel.app/lab/d/assistant) |
 
 The footer of every option has an A–D switcher. The sun/moon button switches theme (circular view-transition wipe, remembered in `localStorage`).
 

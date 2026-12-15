@@ -339,10 +339,10 @@ html:has(.dx) {
 }
 @keyframes dx-wipe {
   from {
-    clip-path: circle(0 at calc(100% - 80px) 32px);
+    clip-path: circle(0 at var(--wx, calc(100% - 80px)) var(--wy, 32px));
   }
   to {
-    clip-path: circle(150vmax at calc(100% - 80px) 32px);
+    clip-path: circle(150vmax at var(--wx, calc(100% - 80px)) var(--wy, 32px));
   }
 }
 
