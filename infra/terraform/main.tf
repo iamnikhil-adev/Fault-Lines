@@ -61,7 +61,10 @@ resource "cloudflare_workers_cron_trigger" "collector" {
 resource "vercel_project" "web" {
   name      = "fault-lines"
   framework = "nextjs"
-  # No git link and no root directory: Vercel's GitHub app is not installed, so `vercel deploy` runs from web/ with a token.
+  # The Next.js app lives in web/. Since Dec 11 the project builds every push from
+  # GitHub, and those builds start at the repository root unless the root directory
+  # is web/, so keep it set here. `vercel deploy` from web/ still works as before.
+  root_directory = "web"
 }
 
 resource "vercel_project_environment_variable" "api_url" {
