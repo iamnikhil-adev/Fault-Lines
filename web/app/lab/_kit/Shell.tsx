@@ -225,6 +225,11 @@ function Foot({ dir, site }: { dir: Dir; site: boolean }) {
             <p>
               <a href={REPO}>Source code, plan and every decision</a>
             </p>
+            <p>
+              <a href="https://www.linkedin.com/in/nikhil-chandwani/">LinkedIn</a> ·{" "}
+              <a href="https://www.instagram.com/i.am.nikhil._/">Instagram</a> ·{" "}
+              <a href="mailto:chandwani.n.m@gmail.com">chandwani.n.m@gmail.com</a>
+            </p>
           </section>
           <section aria-labelledby="ft-data">
             <h2 id="ft-data">Data sources</h2>
