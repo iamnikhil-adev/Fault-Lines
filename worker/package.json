@@ -1,6 +1,7 @@
 {
   "name": "faultlines-worker",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit && vitest run"

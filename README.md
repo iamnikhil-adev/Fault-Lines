@@ -1,72 +1,186 @@
-# Fault Lines
+<div align="center">
 
-Which internet services go down together? Fault Lines collects the public incident histories of
-about 250 status pages, measures which services' outages tend to follow another service's outage,
-estimates how long an open incident will last, and answers questions about past incidents with
-cited sources.
+# ⚡ Fault Lines
 
-**Status: work in progress, with two pre-registered gates failed.**
+### Which internet services fail *together*?
 
-- **G3 (is there an upstream-to-downstream signal?):** failed on the full load (p = 0.42, lift
-  1.06). The project is therefore incident analytics, duration estimates and a cited assistant.
-  The dependency map (65 edges of 6,188 pairs at a 5% false discovery rate, window 60 minutes) is exploratory,
-  and several of its strongest edges join products of one company.
-- **G4 (does the local model name the upstream?):** failed on the sealed test set, 77.1% recall
-  against the 80% line (95.5% precision). The extraction used downstream is the model plus a
-  gazetteer fallback that was not scored on the sealed test. A distilled classifier (bge-small)
-  reaches 92.3% named recall on the dev set and has no sealed-test score.
-- **Duration models:** the hazard net ranks best (C-index 0.650 against 0.610 for the provider
-  median) but the gain is small, and the XGBoost AFT loses to the baseline on error and interval
-  coverage.
+Public status pages, turned into measurements: who breaks after whom, how long an outage lasts,
+and cited answers about past incidents.
 
-All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md) (each figure's command, script and output: [docs/results/SOURCES.md](docs/results/SOURCES.md)) and the site's
-Results page (`web/app/results`). Retrieval is weak: recall@5 35.3% (24 of 68 checked questions),
-with 20 of 20 unanswerable questions abstained and 32 of 36 sampled answers marked faithful
-(question checks and marks were AI-assisted).
-To reproduce: `gh release download research-20261211 --dir data/research`, then `make reproduce`. Not done: a published demo video. On the sealed test the classifier (82.6% recall), fallback and regex (80.7%) were scored once, after the model G4 was set on had failed at 77.1%.
-The plan is in [docs/PLAN.md](docs/PLAN.md), decisions and open problems in
-[docs/decisions.md](docs/decisions.md), deviations in [docs/deviations.md](docs/deviations.md),
-per-step progress in [docs/PROGRESS.md](docs/PROGRESS.md), model cards in
-[docs/models.md](docs/models.md). The pre-registered thresholds were committed before any
-analysis: [docs/preregistration.md](docs/preregistration.md).
+[**Live site**](https://fault-lines-eight.vercel.app) ·
+[**Map**](https://fault-lines-eight.vercel.app/map) ·
+[**Results**](https://fault-lines-eight.vercel.app/results) ·
+[**Methods**](https://fault-lines-eight.vercel.app/methods)
 
-## What runs where
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
+![Next.js](https://img.shields.io/badge/Next.js-static-black)
+![Cost: $0](https://img.shields.io/badge/cost-%240-brightgreen)
+
+<img src="docs/screenshots/home.png" alt="Home page: which internet services fail together?" width="860">
+
+</div>
+
+---
+
+## 📊 By the numbers
+
+| | |
+|---|---|
+| Status pages tracked | **286** |
+| Incidents loaded | **134,837** from 271 services |
+| Searchable incident updates (chunks) | **439,163** |
+| Dependency pairs tested | **6,188**, of which **65** survive a 5% false discovery rate |
+| Lighthouse, mobile (accessibility, best practices, SEO) | **100 / 100 / 100** |
+| Running cost | **$0**, no payment card on any account |
+
+## 🔬 What held, and what did not
+
+Thresholds were committed **before** any analysis ([preregistration](docs/preregistration.md)).
+Two gates failed, and they are reported first.
+
+| Question | Result | Verdict |
+|---|---|---|
+| **G3** Do upstream outages precede downstream ones? | p = 0.42, lift 1.06 | ❌ Failed |
+| **G4** Does the local model name the upstream? | 77.1% recall on the sealed test (bar 80%), 95.5% precision | ❌ Failed |
+| Distilled classifier, scored once after G4 failed | 82.6% recall (regex baseline 80.7%) | ⚠️ Post-hoc |
+| How long will an incident last? (hazard net) | C-index 0.650 vs 0.610 for the provider median | ⚠️ Small gain |
+| Duration, XGBoost AFT | Loses to the baseline on error and interval coverage | ❌ Lost |
+| Retrieval, recall@5 | 35.3% (24 of 68 checked questions) | ⚠️ Weak |
+| Unanswerable questions | 20 of 20 abstained | ✅ |
+| Answer faithfulness (sampled) | 32 of 36 (question checks and marks were AI-assisted) | ✅ |
+
+Because G3 failed, the dependency map is **exploratory**, and several of its strongest edges join
+products of one company. Every figure with its command and output:
+[results](docs/results-draft.md) · [sources](docs/results/SOURCES.md).
+
+## 🗺️ The site
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/map.png" alt="Live map: ring of services with links between pairs that fail together"><br><sub><b>Live map</b>: services on a ring, lines for pairs that fail together</sub></td>
+<td width="50%"><img src="docs/screenshots/results.png" alt="Results page showing the failed gates first"><br><sub><b>Results</b>: the failed gates come first</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/assistant.png" alt="Assistant page for asking about past incidents"><br><sub><b>Assistant</b>: answers from incident records, or says it has none</sub></td>
+<td width="50%" valign="top"><br>
+
+**Also inside**
+- A page for every tracked service
+- Light and dark themes
+- Reduced-motion support
+- Three.js scene on the home page
+
+</td>
+</tr>
+</table>
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    SP[("286 public<br/>status pages")]
+
+    subgraph cloud["Free cloud"]
+        AW["Appwrite function<br/>hourly collector"]
+        CF["Cloudflare Worker<br/>edge API · backup"]
+        NE[("Neon Postgres<br/>live window")]
+        GH["GitHub Actions<br/>daily snapshot"]
+        VC["Vercel<br/>static site"]
+    end
+
+    subgraph local["Local Linux VM with GPU"]
+        PG[("Postgres 16 + pgvector<br/>full history")]
+        AN["Analysis and models"]
+        RAG["Cited assistant"]
+        RD[("Redis<br/>answer cache")]
+    end
+
+    SP --> AW
+    SP -.-> CF
+    AW --> NE
+    CF -.-> NE
+    AW --> VC
+    CF -.-> VC
+    NE --> GH
+    NE --> PG
+    PG --> AN
+    PG --> RAG
+    RAG <--> RD
+```
+
+## 🔁 From status page to answer
+
+```mermaid
+flowchart TD
+    A["Fetch politely<br/>robots.txt · 1 request/s · ETag"] --> B["Normalise<br/>same output in Python and TypeScript"]
+    B --> C[("Store incidents and updates")]
+    C --> D["Cluster events"]
+    D --> E{"Week-shift<br/>dependency test"}
+    E --> F["Dependency map<br/>65 edges, exploratory"]
+    C --> G["Extract the named upstream<br/>local LLM + gazetteer"]
+    C --> H["Duration models<br/>no leaked features"]
+    C --> I["Embed and index<br/>hybrid search"]
+    I --> J{"Enough evidence?"}
+    J -->|yes| K["Answer with citations"]
+    J -->|no| L["Abstain"]
+```
+
+## ⚙️ Engineering
+
+| Area | What is used |
+|---|---|
+| Data and ML | PyTorch, XGBoost, SciPy, a local LLM, bge-small embeddings |
+| Databases | PostgreSQL, pgvector HNSW and full-text search, SQL job queue |
+| Caching | Redis (answers, 7 days), edge cache (60 s), ETags, static CDN |
+| Infrastructure | Terraform, VM provisioning scripts, encrypted backups, GitHub Actions |
+| Frontend | Next.js static export, Three.js |
+
+### What runs where
 
 | Part | Where | Notes |
 |---|---|---|
-| Live collector | Appwrite Cloud function (free plan) | polls all status pages once an hour (the free plan allows nothing faster); writes a public row the site reads and the same upserts to Neon |
-| Backup collector and edge API | Cloudflare Worker (free plan) | 30 shards, one a minute; `/v1/freshness`, `/v1/open-incidents`; over its CPU limit on the free plan in a measured test, so kept as a backup, see [docs/host-options.md](docs/host-options.md) |
-| Live site | Vercel (free plan) | static pages (live view, map, services, methods) reading the Appwrite row, with the Worker as fallback |
-| Live raw window | Neon Postgres (free plan) | written by both collectors |
-| Full history, analysis, models, LLM, assistant | a local Linux VM (WSL2) | Postgres 16 with pgvector, Redis, an 8 GB GPU |
-| Daily dataset publication | GitHub Actions | derived snapshot as a release asset, freshness check |
+| Live collector | Appwrite Cloud function | hourly, the most the free plan allows |
+| Backup collector and edge API | Cloudflare Worker | over the free CPU limit in a measured test, so kept as a backup ([host options](docs/host-options.md)) |
+| Site | Vercel | static pages reading the live row, with the Worker as fallback |
+| Live window | Neon Postgres | written by both collectors |
+| Full history, models, assistant | Local Linux VM (WSL2) | Postgres 16, pgvector, Redis, 8 GB GPU |
+| Daily dataset | GitHub Actions | snapshot published as a release asset |
 
-Everything uses free plans; no account holds a payment card.
+## 🚀 Run it
 
-## What exists
+Reproduce every published figure from the released snapshot:
 
-- `collector/`: status-page adapters (Atlassian Statuspage, Google Cloud, AWS), the canonical
-  normaliser shared with the Worker (byte-identical output, tested on shared fixtures), polite
-  fetching (robots.txt, 1 request per second per host), resumable backfill, loader.
-- `worker/`: the Cloudflare Worker (TypeScript).
-- `analysis/`: event clustering, the week-shift dependency test, job queue, extraction with a
-  local LLM, leakage guard for duration features, sync, daily job.
-- `rag/`: chunks, embeddings (bge-small), hybrid search, cited answers with abstention.
-- `tools/labeller/`: a local page for hand-labelling updates.
-- `infra/`: VM provisioning, migrations, backups, Terraform.
-- `web/`: the Next.js site.
+```bash
+gh release download research-20261211 --dir data/research
+make reproduce
+```
 
-## Working with it
+Development runs inside WSL2 Ubuntu. `make check` runs lint, types and tests; other targets are
+`migrate`, `backfill`, `load`, `sync` and `assistant`. Secrets live in a git-ignored `.env`
+(see `.env.example`).
 
-Everything runs inside WSL2 Ubuntu; `make` targets are the entry points
-(`make check`, `make migrate`, `make backfill`, `make load`, `make sync`, `make assistant`).
-`make check` runs lint, types and tests. Secrets live in a git-ignored `.env` (see `.env.example`).
+```
+collector/  status-page adapters and backfill      analysis/  clustering, tests, models
+worker/     Cloudflare Worker                      rag/       retrieval and cited answers
+appwrite/   hourly collector                       web/       the Next.js site
+infra/      VM, migrations, backups, Terraform     tools/     hand-labelling page
+```
 
-## Honest limits
+## ⚠️ Honest limits
 
-- Status pages show only what companies choose to disclose; counts are of "disclosed incidents".
-- A statistical association between two services' outages is not proof that one caused the other.
-- Cloudflare hosts the live collector and is also a monitored provider; during a Cloudflare outage
-  live data may have gaps that heal at the next run.
+- Status pages show only what companies choose to disclose; counts are of *disclosed* incidents.
+- Two services' outages being associated is not proof that one caused the other.
+- Cloudflare hosts part of the pipeline and is also monitored; its outages can leave gaps.
+- Free plans can pause an idle project, so live data can lag. The site shows a warning when it does.
 
-Licence: to be chosen by the author before the first release.
+## 📚 Docs
+
+[Plan](docs/PLAN.md) · [Decisions](docs/decisions.md) · [Deviations](docs/deviations.md) ·
+[Progress](docs/PROGRESS.md) · [Model cards](docs/models.md) · [Write-up](docs/writeup.md) ·
+[Capacity](docs/capacity.md)
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Nikhil Chandwani. The license covers this repository's code. Incident text
+belongs to the companies that published it.

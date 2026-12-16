@@ -1,6 +1,7 @@
 {
   "name": "faultlines-web",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
