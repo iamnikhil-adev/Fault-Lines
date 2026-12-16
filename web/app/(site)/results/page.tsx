@@ -7,7 +7,7 @@ export const metadata = meta(
   "/results",
 );
 
-const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+const REPO = "https://github.com/iamnikhil-adev/Fault-Lines";
 const FILE = (path: string) => `${REPO}/blob/main/${path}`;
 const PREREG = "b4df4fb705ca943a07c3f4c7302c8b37af2ef070";
 

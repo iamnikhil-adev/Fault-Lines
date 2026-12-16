@@ -4,7 +4,7 @@ import { type CSSProperties, useState, type ReactNode } from "react";
 import { DURATION, EDGES, GATES, HEAD, METHODS, PER_YEAR } from "./data";
 import { Count, Reveal } from "./hooks";
 
-const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+const REPO = "https://github.com/iamnikhil-adev/Fault-Lines";
 const PREREG = "b4df4fb705ca943a07c3f4c7302c8b37af2ef070";
 
 function Years() {

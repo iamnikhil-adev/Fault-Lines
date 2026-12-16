@@ -20,7 +20,7 @@ const LD = {
       creator: { "@type": "Person", name: "Nikhil", url: "https://github.com/iamnikhil-adev" },
       isAccessibleForFree: true,
       keywords: ["outages", "status pages", "incidents", "dependencies", "reliability"],
-      sameAs: "https://github.com/iamnikhil-adev/fault-lines",
+      sameAs: "https://github.com/iamnikhil-adev/Fault-Lines",
     },
   ],
 };

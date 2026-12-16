@@ -6,7 +6,7 @@ export const metadata = meta(
   "/methods",
 );
 
-const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+const REPO = "https://github.com/iamnikhil-adev/Fault-Lines";
 
 export default function Methods() {
   return (
