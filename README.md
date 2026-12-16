@@ -180,6 +180,20 @@ infra/      VM, migrations, backups, Terraform     tools/     hand-labelling pag
 [Progress](docs/PROGRESS.md) · [Model cards](docs/models.md) · [Write-up](docs/writeup.md) ·
 [Capacity](docs/capacity.md)
 
+## 🍴 Run your own copy
+
+The website is in `web/` (Next.js, static export). To get the same site:
+
+1. Clone the repository: `git clone https://github.com/iamnikhil-adev/Fault-Lines`.
+2. In Vercel, import the repository and set **Root Directory** to `web`. The build is
+   `npm run build`, and the output is `web/out`. Every push to `main` then redeploys.
+3. The live incident feed reads a public Appwrite project that belongs to the author. To use your
+   own, create a project and table in Appwrite, then change `APPWRITE` in
+   `web/app/live.tsx` and register your Vercel domain as a platform. Without that, the site
+   still builds and shows the pages; the "open now" feed then reads the Cloudflare Worker, if you deploy one, and otherwise shows its out-of-date warning.
+4. The analysis, models and assistant run locally (see *Run it*). They need your own data
+   (`make backfill`) and are not needed for the website.
+
 ## 📄 License
 
 [MIT](LICENSE) © 2026 Nikhil Chandwani. The license covers this repository's code. Incident text
