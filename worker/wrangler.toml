@@ -11,5 +11,5 @@ binding = "KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"  # filled by Terraform (step 2.11) or `wrangler kv namespace create`
 
 [vars]
-USER_AGENT = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/fault-lines)"
+USER_AGENT = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/Fault-Lines)"
 # secret, set with `wrangler secret put`: NEON_COLLECTOR_URL

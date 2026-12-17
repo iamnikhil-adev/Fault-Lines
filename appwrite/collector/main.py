@@ -28,7 +28,7 @@ from typing import Any
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import neon  # noqa: E402  optional Neon writer, dormant unless NEON_COLLECTOR_URL is set
 
-UA = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/fault-lines)"
+UA = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/Fault-Lines)"
 DB = "ops"
 WORKERS = 5  # one host per worker: at most 5 requests a second in total
 HOST_PAUSE = 1.0  # seconds between two requests to the same host

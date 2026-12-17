@@ -94,7 +94,7 @@ const reply = (body: unknown, status = 200): Response =>
   });
 
 const RELEASE_KEY = "release";
-const RELEASE_DOWNLOAD = "https://github.com/iamnikhil-adev/fault-lines/releases/latest/download/";
+const RELEASE_DOWNLOAD = "https://github.com/iamnikhil-adev/Fault-Lines/releases/latest/download/";
 const ASSETS: Record<string, string> = {
   "/v1/search-index": "search-index.json",
   "/v1/slo": "slo.json",
