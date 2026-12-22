@@ -125,13 +125,17 @@ export function useLive() {
 
   useEffect(() => {
     let alive = true;
-    fromAppwrite()
-      .then((feed) => {
+    const load = () =>
+      fromAppwrite().then((feed) => {
         if (!alive) return;
         setFreshness(feed.freshness);
         setOpen(feed.incidents);
+        setError(null);
         setSource("appwrite");
-      })
+      });
+    // An open tab picks up the next collector run; a failed recheck keeps what is on screen.
+    const recheck = setInterval(() => load().catch(() => {}), 5 * 60_000);
+    load()
       .catch(() => {
         if (!alive) return;
         if (!API) {
@@ -148,6 +152,7 @@ export function useLive() {
     return () => {
       alive = false;
       clearInterval(tick);
+      clearInterval(recheck);
     };
   }, []);
 
