@@ -109,7 +109,7 @@ async function fromAppwrite(): Promise<{ freshness: Freshness; incidents: Open[]
   const ageMinutes = Math.round((Date.now() - Date.parse(row.ran_at)) / 60_000);
   if (!(ageMinutes <= APPWRITE_STALE_MIN)) throw new Error("Appwrite feed is out of date");
   return {
-    freshness: { lastSweepAt: row.ran_at, ageMinutes, stale: false },
+    freshness: { lastSweepAt: row.ran_at, ageMinutes, stale: ageMinutes > 90 }, // PLAN 1: warn after 90
     incidents: JSON.parse(row.open_json) as Open[],
   };
 }
