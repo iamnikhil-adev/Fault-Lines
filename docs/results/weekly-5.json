@@ -1,0 +1,13 @@
+{
+  "week": 5,
+  "items": 20,
+  "unclear_left_out": 0,
+  "error_rate": 0.1,
+  "agreement": 0.9,
+  "named_recall": null,
+  "by_provider": {
+    "gemini:gemini-3.5-flash-lite": 20
+  },
+  "gate_recall": 0.9230769230769231,
+  "halted": null
+}

@@ -1,0 +1,31 @@
+{
+  "train_items": 10100,
+  "epoch_loss": [
+    1.1856698396064267,
+    0.34281594528420134,
+    0.2157723276095815
+  ],
+  "classes": 54,
+  "dev": {
+    "accuracy": 0.82,
+    "named_recall": 0.9230769230769231,
+    "named_precision": 0.8,
+    "flagged_recall": 0.9206349206349206,
+    "items": 100
+  },
+  "stratum": {
+    "accuracy": 0.8,
+    "named_recall": 1.0,
+    "named_precision": 0.3,
+    "flagged_recall": 0.2777777777777778,
+    "items": 100
+  },
+  "tune": {
+    "accuracy": 0.85,
+    "named_recall": 0.9659090909090909,
+    "named_precision": 0.8673469387755102,
+    "flagged_recall": 1.0,
+    "items": 100
+  },
+  "prefilter_recall_dev_plus_stratum": 0.7777777777777778
+}
